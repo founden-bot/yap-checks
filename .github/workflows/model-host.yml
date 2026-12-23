@@ -1,0 +1,27 @@
+name: model-host
+on: push
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: parakeet-tdt-0.6b-v3-int8-2bda32ec
+    steps:
+      - uses: actions/checkout@v5
+      - name: Get the pinned files and check them
+        run: |
+          mkdir files && cd files
+          for f in encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt; do curl -fsSL --retry 3 -o $f https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/2bda32ec70b097a55adaa07d9a7173915b43cc78/$f; done
+          sha256sum -c ../SHA256SUMS
+      - name: Put them in a release
+        run: |
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --target $GITHUB_SHA --title "Speech model files (Parakeet TDT 0.6B v3, int8)" --notes-file NOTES.md
+          gh release upload $TAG files/* SHA256SUMS --clobber
+      - name: Read them back from the public address
+        run: |
+          mkdir back && cd back
+          for f in encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt; do curl -fsSL --retry 3 -o $f https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$f; done
+          sha256sum -c ../SHA256SUMS

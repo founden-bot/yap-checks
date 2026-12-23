@@ -1,0 +1,26 @@
+name: Audio to Text in Chrome and Firefox
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { browser: [firefox] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Get ready
+        timeout-minutes: 5
+        run: |
+          npm install --no-audit --no-fund --silent
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pulseaudio pulseaudio-utils xvfb >/dev/null
+          ffmpeg -loglevel error -f lavfi -i anullsrc=r=16000:cl=mono -t 3720 -i talk.wav -filter_complex "[1][0]concat=n=2:v=0:a=1,atrim=0:3720" -c:a libvorbis long.ogg; ls -la long.ogg; ffprobe -v error -show_entries format=duration long.ogg
+          node prepare.mjs
+      - name: Run
+        run: |
+          pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=quiet; pactl set-default-sink quiet
+          if [ "${{ matrix.browser }}" = chrome ]; then npx playwright install --with-deps chromium >/dev/null; xvfb-run -a node chrome.mjs
+          else npx --yes web-ext@10.8.0 lint -s firefox --no-config-discovery 2>&1 | tail -25 || true; firefox --version; node firefox.mjs; fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: "${{ matrix.browser }}", path: out }

@@ -1,0 +1,10 @@
+name: input-count
+on: push
+jobs:
+  count:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: powershell -STA -ExecutionPolicy Bypass -File count.ps1
+        shell: pwsh

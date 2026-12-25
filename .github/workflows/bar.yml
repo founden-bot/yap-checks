@@ -1,0 +1,24 @@
+name: bar
+on:
+  push:
+    branches: [mac-bar]
+permissions:
+  contents: read
+jobs:
+  bar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash run.sh 2>&1 | tee run.txt
+      - run: mv run.txt out/ || true
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bar-${{ matrix.os }}
+          path: out

@@ -1,0 +1,18 @@
+name: Yap Voice Typing in Firefox, an editor in a frame
+on: push
+jobs:
+  firefox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          mkdir -p /tmp/ext-test extension/dist/firefox && cp extension/test/dictation.wav /tmp/ext-test/ && unzip -qo extension/dist/yap-voice-typing-firefox.zip -d extension/dist/firefox
+          sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils >/dev/null
+          pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=quiet; pactl set-default-sink quiet
+          export YAP_FIREFOX="$(which firefox)"; cd extension && node scripts/test-firefox.mjs frame
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: firefox-frame, path: extension/test/out }

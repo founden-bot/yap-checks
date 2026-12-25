@@ -1,0 +1,112 @@
+[
+ {
+  "user": "7",
+  "name": "David Ray",
+  "voice": "Samantha",
+  "text": "David is one of our most curious mathematicians. He knows his times tables up to twelve and explains his methods clearly to his partner. He finds word problems with two steps harder, because he tends to rush to an answer. Drawing the problem first has helped, and David should keep doing that at home. His behaviour this term has been excellent.",
+  "words": 61,
+  "seconds": 28.153846153846153,
+  "slowed": 0.76,
+  "lead": 1,
+  "wav": "00.wav"
+ },
+ {
+  "user": "8",
+  "name": "Heather Reyes",
+  "voice": "Daniel",
+  "text": "Heather has had a strong term in reading. She now picks chapter books on her own and can explain why a character changes over the course of a story. In writing, she has good ideas but often forgets to check her work for missing punctuation. Next term I would like Heather to read each piece aloud once before she hands it in. She is a kind and reliable member of our class.",
+  "words": 72,
+  "seconds": 33.23076923076923,
+  "slowed": 0.71,
+  "lead": 1,
+  "wav": "01.wav"
+ },
+ {
+  "user": "11",
+  "name": "William Kim",
+  "voice": "Samantha",
+  "text": "William has a lot of energy and he brings it to everything we do. His science project on volcanoes was thorough, and he presented it with real confidence. He does find it hard to listen when others are speaking, and this sometimes costs him the instructions. We have agreed that William sits near the front for now. I am pleased with how seriously he has taken this.",
+  "words": 67,
+  "seconds": 30.92307692307692,
+  "slowed": 0.71,
+  "lead": 1,
+  "wav": "02.wav"
+ },
+ {
+  "user": "22",
+  "name": "Peter Wallace",
+  "voice": "Daniel",
+  "text": "Peter has found this term difficult at times, but he has not given up. With support he can write a paragraph of five sentences, and he now remembers capital letters without a reminder. He works best in short blocks with a clear finish. Peter is a talented footballer and a good friend. For next term, his goal is to start a task within two minutes of being asked.",
+  "words": 68,
+  "seconds": 31.384615384615387,
+  "slowed": 0.77,
+  "lead": 1,
+  "wav": "03.wav"
+ },
+ {
+  "user": "24",
+  "name": "Eric Richard",
+  "voice": "Samantha",
+  "text": "Eric has a good memory for facts and loves history. His work on the Romans was detailed and well organised. In writing, he uses the same few words to join his sentences, so we are collecting better ones on a card he keeps on his desk. Eric is often late in the morning and misses the start of phonics. Arriving by ten to nine would make a real difference.",
+  "words": 69,
+  "seconds": 31.846153846153847,
+  "slowed": 0.69,
+  "lead": 1,
+  "wav": "04.wav"
+ },
+ {
+  "user": "27",
+  "name": "Gary Schmidt",
+  "voice": "Daniel",
+  "text": "Gary is a cheerful boy who gets on with everyone. He has worked hard on his reading and can now sound out unfamiliar words by himself. His number work is secure, and he enjoys explaining it to others. He needs to take more care with presentation, because I cannot always read what he has written. Gary should use a ruler and leave a line between answers.",
+  "words": 66,
+  "seconds": 30.46153846153846,
+  "slowed": 0.77,
+  "lead": 1,
+  "wav": "05.wav"
+ },
+ {
+  "user": "29",
+  "name": "Jennifer Larson",
+  "voice": "Samantha",
+  "text": "Jennifer writes beautifully. Her story about the lighthouse was read out in assembly, and the whole school enjoyed it. She plans carefully and takes advice well. Her target for next term is to join in more during group work, because Jennifer often lets others decide even when her idea is the better one. She should be proud of her progress.",
+  "words": 60,
+  "seconds": 27.692307692307693,
+  "slowed": 0.75,
+  "lead": 1,
+  "wav": "06.wav"
+ },
+ {
+  "user": "31",
+  "name": "Amy George",
+  "voice": "Daniel",
+  "text": "Amy has made good progress in reading since September and has moved up two levels. She reads fluently and with expression. Her comprehension is a little behind, so please ask her what happened in the story after she has read to you. In class, Amy is helpful and polite, and she looks after our library corner without being asked.",
+  "words": 59,
+  "seconds": 27.23076923076923,
+  "slowed": 0.78,
+  "lead": 1,
+  "wav": "07.wav"
+ },
+ {
+  "user": "36",
+  "name": "Ann Hansen",
+  "voice": "Samantha",
+  "text": "Ann joined us in October and has settled in very well. She was quiet at first, but she now puts her hand up in almost every lesson. Her spelling is ahead of what we expect at this age. In maths, Ann still counts on her fingers for sums over twenty, so we are practising number bonds together. Ten minutes of number games at home each week would help.",
+  "words": 68,
+  "seconds": 31.384615384615387,
+  "slowed": 0.7,
+  "lead": 1,
+  "wav": "08.wav"
+ },
+ {
+  "user": "37",
+  "name": "Lisa Diaz",
+  "voice": "Daniel",
+  "text": "Lisa takes part in class discussions with confidence and listens to other points of view. Her persuasive letter to the council about the playground was excellent. In science she can plan a fair test, but she sometimes writes her conclusion before she has looked at the results. Next term, Lisa will work on using evidence from her table. She has been a pleasure to teach.",
+  "words": 65,
+  "seconds": 30,
+  "slowed": 0.8,
+  "lead": 1,
+  "wav": "09.wav"
+ }
+]

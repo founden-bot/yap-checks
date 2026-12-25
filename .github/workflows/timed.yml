@@ -1,0 +1,18 @@
+name: Report comments in a school system, against the clock
+on: push
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Ten pupils
+        env: { CI: "1", YAP_CHROME: google-chrome }
+        run: mkdir -p chrome && unzip -qo yap-voice-typing-chrome.zip -d chrome && google-chrome --version && nproc && node timed.mjs chrome audio out
+      - run: rm -rf out/profile-* out/microphone.wav
+        if: always()
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: timed, path: out }

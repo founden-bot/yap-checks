@@ -1,0 +1,22 @@
+name: levels
+on:
+  push:
+    branches: [mac-levels]
+permissions:
+  contents: read
+jobs:
+  levels:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash levels.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: levels-${{ matrix.os }}
+          path: out

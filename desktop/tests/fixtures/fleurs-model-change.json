@@ -1,0 +1,581 @@
+{
+"revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+"rows": [
+{
+"id": "uk-000",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 0,
+"sha256": "3fd525aa0804a05dbe27298c3ac15455a3ac6d16d4cdee572dd54b9a26c36535",
+"reference": "Жінки: усім подорожнім жінкам радять казати, що вони заміжні, незалежно від справжнього сімейного стану."
+},
+{
+"id": "uk-009",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 67,
+"sha256": "e290067c865997bbfe0b00d8a87c0fcdc72dfd40ed217516b37ee47d5470aca3",
+"reference": "Так само, з Шенгенською візою вам не потрібно отримувати візи окремо кожної з країн, які входять до Шенгенської зони, що заощаджує час, гроші та паперову роботу."
+},
+{
+"id": "uk-018",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 135,
+"sha256": "60c0b29326a2854973d0f2919c2b0881409e82881fbd01d9b8810e55743ab9a7",
+"reference": "Стародавні культури та племена почали розводити їх, аби легко отримувати молоко, вовну, м'ясо та шкіру."
+},
+{
+"id": "uk-027",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 202,
+"sha256": "18fbc9a72d2253549b3dcb89b010fcc84732d18f9ba5e18a52ca6e75524c78ea",
+"reference": "Поверхня Місяця складається з каміння та пилу. Верхній шар Місяця називається корою."
+},
+{
+"id": "uk-036",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 270,
+"sha256": "71ada532e15fcac7982548e4d4f0de33430c747cd4d122f7533ddbc637278cfc",
+"reference": "На плато Гізи, також відомому як \"некрополь Гізи\", у єгипетській Долині мертвих знаходяться декілька пірамід (найбільша з яких – піраміда Хеопса), малих гробниць, храмів, а також Великий Сфінкс."
+},
+{
+"id": "uk-045",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 337,
+"sha256": "636f199e76f27db31dd96a3ae8eaf585ab412ba5a56dfb785d1e90cb729e0ed8",
+"reference": "Європа — континент відносно невеликий, але з великою кількістю незалежних країн. За звичайних обставин, подорож через кілька країн означала б багаторазове проходження візової процедури та паспортного контролю."
+},
+{
+"id": "uk-054",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 405,
+"sha256": "ebc91956040b2272ccd73a9df995756e9f0eb8938f666c3fcdb9ded29b3d4a52",
+"reference": "Люди тепер пишуть повідомлення на екрані комп'ютера, не маючи жодної необхідності наближатися до стругачки."
+},
+{
+"id": "uk-063",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 472,
+"sha256": "0658a053944da03ef07793858199acb59ced744715a647aaac5074aa8f351d1c",
+"reference": "Джанкарло Фізікелла втратив контроль над своїм автомобілем і закінчив перегони дуже швидко після старту."
+},
+{
+"id": "uk-072",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 540,
+"sha256": "03b3ec1cc5760baa2661fba80ac8157744b17a6b9f5bf6a65507ce3926eba504",
+"reference": "Склад цих кристалів відповідає складу тих, які були знайдені у сечі тварин, які зазнали впливу, при порівнянні інфрачервоною спектроскопією (ІСОПФ)."
+},
+{
+"id": "uk-081",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 607,
+"sha256": "dbed9c557e4cd9f700dfb4d03521fb0df4251de0f35952a9086582a201ddd167",
+"reference": "Існують, звичайно, християнські теологічні пояснення цієї традиції, але це цілком може бути дохристиянський ритуал весни та родючості."
+},
+{
+"id": "uk-090",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 675,
+"sha256": "e63169f9346695c98ef07bac0b7bdda01c71a89e6d685c72bd3e5656e413bd65",
+"reference": "Період Трьох Держав був одним з найкривавіших в історії Давнього Китаю — тисячі людей загинули у битвах за трон у великому палаці у Сіані."
+},
+{
+"id": "uk-099",
+"language": "uk",
+"fleursConfig": "uk_ua",
+"row": 742,
+"sha256": "02b3a4aa3dffa205ea13e503c396ea541bf99d350e5dec984d92feec8cd9c019",
+"reference": "Деякі люди вірили в його правоту, але багато людей вірили у протилежне: що Сонячна система обертається навколо Землі, включаючи Сонце (і навіть інші зірки)."
+},
+{
+"id": "cs-000",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 0,
+"sha256": "8968abc80072b93069ac98995885a45457717bb80317fb06de5b04a7321eaaf7",
+"reference": "Sundarbans je největším pásem pobřežních mangrovů na světě, který se od pobřeží táhne 80 km (50 mil) do vnitrozemí Bangladéše a Indie."
+},
+{
+"id": "cs-009",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 65,
+"sha256": "5533c3ff16c35589bb5b88831c5f0cfa3f0c4eccf7feeb5d80a1702ca312bd50",
+"reference": "Stejně jako Měsíc působí silou na Zemi a způsobuje příliv a odliv mořské hladiny, působí Mléčná dráha silou na Galaxii Střelce."
+},
+{
+"id": "cs-018",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 130,
+"sha256": "e36b3bff8549740856a4ba6664f7ae48949a7a36cf3f423ec47828d89079c14e",
+"reference": "Internet kombinuje prvky masové a mezilidské komunikace."
+},
+{
+"id": "cs-027",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 195,
+"sha256": "c3d0acbe368b6971e1e73f12167826b52fbb72af47d341cc2402510a1100000c",
+"reference": "Během snah o nezávislost organizovaných hnutím Mau vyústilo pokojné shromáždění ve městě v zabití nejvyššího předsedy jménem Tupua Tamasese Lealofi III."
+},
+{
+"id": "cs-036",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 260,
+"sha256": "2d30b39ddf680183b387663e9e2802b98944b43cb54edaad377cdb7c3546bd24",
+"reference": "Hasičské záchranné týmy nakonec ve 23:35 oheň uhasily."
+},
+{
+"id": "cs-045",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 325,
+"sha256": "995de67126a4968022744e92690d64d3bca78d645f4f62277d92e2667f839cb0",
+"reference": "Petrohradské okružní plavby obsahují čas ve městě. Na pasažéry okružních plaveb se nevztahují vízové požadavky (podívejte se na podmínky)."
+},
+{
+"id": "cs-054",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 390,
+"sha256": "be894590181b531fed1a8084ad290971651e373f1f00a5e88a59f82200af6068",
+"reference": "Střední odpalovači Sachin Tendulkar a Rahul Dravid si vedli dobře a uzavřeli stotisícové partnerství."
+},
+{
+"id": "cs-063",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 455,
+"sha256": "fb31f6ca2ba02fce47ae7d922b738fddc7bb2fe11504f9e82e0f870fecaea7be",
+"reference": "V roce 2002 byla Goma zničena lávou ze sopky Nyiragongo, která pohřbila většinu ulic a obzvláště centrum města."
+},
+{
+"id": "cs-072",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 520,
+"sha256": "ec2ad947a26abcc6bbdf84817f9a09b555d0fb52b725296fdfda638df9b9f0d4",
+"reference": "Blogování je nástroj, který povzbuzuje ke spolupráci a podněcuje studenty rozšířit vzdělávání za hranice tradičního školního dne."
+},
+{
+"id": "cs-081",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 585,
+"sha256": "5ff62d57f05b21468b8fe6f5211ebce3557960d6ff4196da38090d7966504962",
+"reference": "Po nehodě byl Gibson převezen do nemocnice, ale krátce na to zemřel."
+},
+{
+"id": "cs-090",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 650,
+"sha256": "12263f760c1604af8ca0f1e208f717f385c3e4116b9bbeff970d0b44e9bf6564",
+"reference": "Masové vlastnictví aut také vede k nárůstu případů silničních nehod, což způsobuje vynalézání nových technik ve zdravotnictví, jak opravovat poškozená těla."
+},
+{
+"id": "cs-099",
+"language": "cs",
+"fleursConfig": "cs_cz",
+"row": 715,
+"sha256": "25837c97ab1bb5fd008609077ccc8ff2d021340b570392942a76db2bdc15e6f2",
+"reference": "Mají nohy s šupinami a drápy, snášejí vajíčka a chodí po svých dvou zadních nohách jako T-Rex."
+},
+{
+"id": "sk-000",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 0,
+"sha256": "87bb277cd46efdae0747510be7c6c63cd2a0bc37fcd31645fc09113887d45a9b",
+"reference": "Madagaskar je zďaleka tým najväčším a je sám o sebe kontinentom, keď ide o divokú prírodu."
+},
+{
+"id": "sk-009",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 71,
+"sha256": "a1f16f1aa709f84a626e3abc694110f8d2cca92d90dc24c8a947a3cca89da233",
+"reference": "Nemohol brať lieky potrebné na prekonanie bolesti, pretože sú na Hrách zakázané."
+},
+{
+"id": "sk-018",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 142,
+"sha256": "2b7614165278cc0fda2b963ee6d5a1b5a612412ec672d6f9e43cc853c6b5ac66",
+"reference": "V roku 1990 bolo mesto z dôvodu ohrozenia púštnym pieskom pridané na zoznam svetových pamiatok v ohrození."
+},
+{
+"id": "sk-027",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 213,
+"sha256": "2c15fd0e5dd13e4982aaf4d0d137f772e6ccf3f7c23c1045230a98128bd4f971",
+"reference": "Ak cez severné Pobaltie prechádzate v zimnom období, skontrolujte si umiestnenie chaty, pretože prechádzanie po ľade spôsobuje dosť hrozný hluk tým, ktorí sú najviac postihnutí."
+},
+{
+"id": "sk-036",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 285,
+"sha256": "4a200a7750a41a7fcf437c04303ac9ee0aff4c252166002ca562e23823dc45cd",
+"reference": "Podvaly boli zavedené pomerne skoro, aby držali koľaje na svojom mieste. Avšak neskôr sa zistilo, že koľaje by boli efektívnejšie, keby mali na vrchu železný pásik."
+},
+{
+"id": "sk-045",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 356,
+"sha256": "6b8bfbede26e7ca30d17ad8a505e292b3f584292e3a8048838b4717be432db32",
+"reference": "Niektoré brožúry výletných plavieb obsahujú nemecké mesto Berlín. Ako môžete vidieť na hore uvedenej mape, Berlín sa nenachádza pri mori a návšteva mesta nie je zahnutá v cene plavby."
+},
+{
+"id": "sk-054",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 427,
+"sha256": "f2ca71696258ccbe680fbdbb475997b966782e3286ebee65db1c5ad893d78a3d",
+"reference": "Televízne správy ukazujú biely dym stúpajúci z továrne."
+},
+{
+"id": "sk-063",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 498,
+"sha256": "d03a383d3fe32a70d07daed4d7a2677936c13c51a70baac1229b8f976aada4c5",
+"reference": "Je jednou z hlavných atrakcií Južnej Afriky a je považovaný za vlajkovú loď Juhoafrických národných parkov (SANParks)."
+},
+{
+"id": "sk-072",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 570,
+"sha256": "c1b83c508850cd87b1ebad0350cc897161753549d16a05a780a76de8a8ec3ac0",
+"reference": "USA Gymnastics podporuje list Olympijského výboru Spojených štátov a prijíma absolútnu nevyhnutnosť podpory bezpečného prostredia pre všetkých našich športovcov Olympijskou rodinou."
+},
+{
+"id": "sk-081",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 641,
+"sha256": "351defd0c4796e46e1c9ae20242f78c329762dd426fcb6cd9482bf629fe8b25b",
+"reference": "Gibson bol po nehode prevezený do nemocnice, krátko nato však zomrel."
+},
+{
+"id": "sk-090",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 712,
+"sha256": "0ec5976ab657f4674f2dccf72e93e7427b746d44b126c00d4464a8d8dafb6f7a",
+"reference": "Ak všetko zvážime, nemalo by nás prekvapiť, že si naši predkovia riešili svoj „problém s bielkovinami“ rovnakým spôsobom, ako to dnes robia šimpanzy na savane."
+},
+{
+"id": "sk-099",
+"language": "sk",
+"fleursConfig": "sk_sk",
+"row": 784,
+"sha256": "7ec25a87e77b959aa70b3afedcbb7132f7f07c3405d9401c3c3122589b86eaf7",
+"reference": "Bohužiaľ, štúdium dopravného toku je náročné, pretože správanie vodiča sa nedá predpovedať so stopercentnou istotou."
+},
+{
+"id": "hu-000",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 0,
+"sha256": "0f181e6b6820d105be2b6cf348b9f4eeb896cd0cb65f1b7567cf367bb91c2ae4",
+"reference": "Hongkong nevét a Hongkong-szigetről kapta, és ez a hely sok turista számára a figyelem középpontjában áll."
+},
+{
+"id": "hu-009",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 81,
+"sha256": "b462e5c69245e4a9d81f82efb724fe3d5cf383345164f80d4be6e8cdda4b7beb",
+"reference": "A vitát a Katrina hurrikán okozta károk enyhítésére és az újjáépítésre fordított költekezés körüli ellentmondások váltották ki; amelyet egyes fiskális konzervatívok humorosan Bush elnök új New Orleans-i gazdaságpolitikájának aposztrofálnak."
+},
+{
+"id": "hu-018",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 162,
+"sha256": "b3aa391f1f07d06cac2300c083afc2f83b76c0275aefdd1a2d333cd5c8aef780",
+"reference": "A Haiti Igazságügyi és Demokráciai Intézet független tanulmányokra hivatkozott, amelyek szerint a nepáli ENSZ békefenntartó zászlóalj tudtán kívül Haitire hozta a betegséget."
+},
+{
+"id": "hu-027",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 244,
+"sha256": "9b7190724f86fc02fb9761bc53cdcb4eb83963a647db80b428bfab4cad88f8ff",
+"reference": "A kalciumot, káliumot és hasonló elemeket fémnek tekintik. Természetesen vannak olyan egyéb fémek is, mint pl. az ezüst és az arany."
+},
+{
+"id": "hu-036",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 325,
+"sha256": "292af420c3aea5db0d7abba6b8ad28436e9309384a30a0af1df8a39ace404ce2",
+"reference": "A blogolás egy olyan eszköz, mely inspirálja az együttműködést és bátorítja a diákokat, hogy a tanulást a hagyományos iskolai napon túl is jelentősen kiterjesszék."
+},
+{
+"id": "hu-045",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 407,
+"sha256": "90273498810abb9ba53bb6265db836f3c6f869b254802eb9aee396afa6a4b94d",
+"reference": "A televíziós riportok azt mutatják, hogy a füst a növényből származik."
+},
+{
+"id": "hu-054",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 488,
+"sha256": "6237e6db5d7d2e40daaa6607f04d085d645bbfbea9fa240ceec8cc453a5d8013",
+"reference": "Bishkek az „anarchia” állapotába süllyedt az egyik megfigyelő szerint, amint emberek tömegei barangoltak az utcákon és fosztogatták az áruházakat."
+},
+{
+"id": "hu-063",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 570,
+"sha256": "192dedcaebb69d8114c034517d7ab2c2985c4288c924a2b2b6137ee64d92bd2d",
+"reference": "Ennek eredményeként két halfaj kihalt, és két másik faj, köztük a fejes domolykó, vált veszélyeztetetté."
+},
+{
+"id": "hu-072",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 651,
+"sha256": "ad711ccbcdb617aa58acc88236b496b31e0c3cdacb8130cf333a71d3fef136cc",
+"reference": "Az elvadult gyermekek súlyos bántalmazást vagy traumát tapasztalhattak meg, mielőtt elhagyták őket vagy elmenekültek volna."
+},
+{
+"id": "hu-081",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 733,
+"sha256": "c9c300d5c3b3e690775e51c7fbbbdd0d7b537b61ec4599617ca29fffed1ecc36",
+"reference": "Az elvégzett munka alapvetően elméleti volt, de a programot a Nyilas galaxison végzett megfigyelések szimulálására írták."
+},
+{
+"id": "hu-090",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 814,
+"sha256": "4278f186efc3f852fae50e5088505cad82c5ec423c00dd969e52900920f9268d",
+"reference": "Másrészt a jeges és havas viszonyok sok országban megszokottak, a forgalom pedig egész évben zavartalan."
+},
+{
+"id": "hu-099",
+"language": "hu",
+"fleursConfig": "hu_hu",
+"row": 895,
+"sha256": "1b0d268da9d22aaba0f1adef6727c6044372c4fcd555da86fa3a6d903d203b21",
+"reference": "A Cochamó-völgy Chile kiemelkedő hegymászócélpontja, amelyet a Dél-amerikai Yosemiteként ismernek, különféle nagy gránit falakkal és hasadékokkal."
+},
+{
+"id": "ro-000",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 0,
+"sha256": "d78695584865c2c835e3cbbf134f7efd2e4f4c1619050075d44926d2fc9fdcfe",
+"reference": "Înainte de sosirea trupelor, Haiti nu mai avusese din anii 1800 probleme legate de boală."
+},
+{
+"id": "ro-009",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 79,
+"sha256": "c390bd4b8c0721fd7be9a8f1a0bd478a551fdd6e8bd339d6fa072da32e8d5a5b",
+"reference": "Cu cât tensiunea este mai redusă, cu atât este mai pozitivă forța vitală. Fiecare are posibilitatea de a găsi pace absolută și mulțumire."
+},
+{
+"id": "ro-018",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 158,
+"sha256": "1cd55fa3f2a35ed25f10274890e6ca5282d77f6273bba406160f9f3fbaa19dfc",
+"reference": "Biroul de gestionare a situațiilor de urgență al Marianelor de Nord a declarat că nu au fost raportate daune în țară."
+},
+{
+"id": "ro-027",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 238,
+"sha256": "6f45608bf5d7965e7b31d3c7242d06d1a513717f94aac90d6be9f58b5f992316",
+"reference": "Umiditatea prezentă pe mâini va reacționa cu straturile exterioare, ceea ce vă poate da o senzație ciudată și duce la formarea unui fel de crustă."
+},
+{
+"id": "ro-036",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 317,
+"sha256": "a9a90a9492daeb816de78045893f19c289193c3c464384d4eaf3b4c86c0f45c4",
+"reference": "Similar, bărbații trebuie să poarte pantaloni care să le acopere genunchii."
+},
+{
+"id": "ro-045",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 397,
+"sha256": "06800eb0aa1d8a910c2a6de45c6b75426990448759893c381b43970dad11d437",
+"reference": "Parcul național Lacurile Plitvice este puternic împădurit, în principal cu fag, molid și brazi și are un amestec de vegetație alpină și mediteraneană."
+},
+{
+"id": "ro-054",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 476,
+"sha256": "ea102100ad17037619c1f077c7b12ffb9abb05dae23bf9fdf27493c4d4e19860",
+"reference": "Dacă vrei să fii aproape de acțiune, va trebui să ajungi devreme pentru a prinde un loc de campare aproape de muzică."
+},
+{
+"id": "ro-063",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 556,
+"sha256": "308172452d1e39cd3c62a1af09023f228b2255d3a5ddfdf91ad47c81045d7a1e",
+"reference": "„Dar aflându-se în «tropicele superioare», la doar câteva grade nord de ecuator, veți avea de înfruntat atât căldura (întotdeauna), cât și soarele puternic (atunci când e senin, mai rar).”"
+},
+{
+"id": "ro-072",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 635,
+"sha256": "f3cffd30ea0fe4e78104dfc481dae71be5154f48559870e6c81ccc8a387da8d2",
+"reference": "Culturile și triburile din vechime au începu să le țină pe lângă casă pentru a avea acces ușor la lapte, lână, carne și piei."
+},
+{
+"id": "ro-081",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 715,
+"sha256": "156ed8894af2b29c8d8db423b38b2677fb4b00a83e124039efe4be226d3f7216",
+"reference": "Renumele său ca centru al luxului a început să se răspândească prin 400 e.n. și a dăinuit până în jurul anului 1100 e.n."
+},
+{
+"id": "ro-090",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 794,
+"sha256": "310eb8b123d020d92471ee6c4e91eca3581f1ab13d21012d9baa15d89574f52c",
+"reference": "Cercetările din secolul XX au arătat că există două grupuri de variație genetică: ascuns și exprimat."
+},
+{
+"id": "ro-099",
+"language": "ro",
+"fleursConfig": "ro_ro",
+"row": 874,
+"sha256": "914cdc3e387b1b25b3bb247a72f2a0ef43a8a8b35bccaf3c6757f29f02e1f216",
+"reference": "Pentru a avea parte de cele mai frumoase priveliști asupra Hong Kongului, părăsiți insula și îndreptați-vă spre Kowloon, de cealaltă parte a apei."
+},
+{
+"id": "en-000",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 0,
+"sha256": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012",
+"reference": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year."
+},
+{
+"id": "en-009",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 58,
+"sha256": "d08ee182ad247752711fcee9a7b8928d68d32fff3b15d4007b048380fa499742",
+"reference": "The Sundarbans are the largest littoral mangrove belt in the world, stretching 80 km (50 mi) into the Bangladeshi and Indian hinterland from the coast."
+},
+{
+"id": "en-018",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 116,
+"sha256": "ff0d4feea4668456d2742ffc047e21ceb3ee7f58e5ef15116b8fe1088c1bd829",
+"reference": "If you have watched the movie National Treasure, you may think a treasure map was written on the back of the Declaration of Independence."
+},
+{
+"id": "en-027",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 174,
+"sha256": "10ea4d4a798c6aefe1b96fe3979bcfc28ce7a0f03c8f3715bcbf31dc4b65566b",
+"reference": "Do not deface the site by marking or scratching graffiti into structures."
+},
+{
+"id": "en-036",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 232,
+"sha256": "f3412c71cd8c04e34205519b7399ee91eeff466d29b4870b1b3244607cb4c675",
+"reference": "A search of the Internet for 'Hostile environment course' will probably provide the address of a local company."
+},
+{
+"id": "en-045",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 291,
+"sha256": "09c2081e65bfb878c3f3ac0ac2004e8b28eee82fc7fd933449857ebefbc08225",
+"reference": "Its renown for being an epicenter of luxury began in about 400 A.D. and lasted up until about 1100 A.D."
+},
+{
+"id": "en-054",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 349,
+"sha256": "5db6068216c1f013f1fda5068e1f3b4e326a533bb361682ef05795f35549aa4f",
+"reference": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night."
+},
+{
+"id": "en-063",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 407,
+"sha256": "5e541352981e92d1cd6db1f92782f7a9b44ab651c9cb47d0bd9e083f9816f68c",
+"reference": "The ruling party, South West Africa People's Organisation (SWAPO), also retained a majority in the parliamentary elections."
+},
+{
+"id": "en-072",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 465,
+"sha256": "c90ea99a4a76c3b2c7dadb9f2eccc4e0f406c880ca5c7b0a3363a58c6320cd03",
+"reference": "A search of the Internet for 'Hostile environment course' will probably provide the address of a local company."
+},
+{
+"id": "en-081",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 524,
+"sha256": "6ea5ea9fe1028e7db9f2a05223da960e178c36d1a4a571b067e0e533c47915f1",
+"reference": "Finland is a great boating destination. The \"Land of a thousand lakes\" has thousands of islands too, in the lakes and in the coastal archipelagos."
+},
+{
+"id": "en-090",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 582,
+"sha256": "1c24757cbbd5b9868ea22a6246473d4df7147b1a85f71e9d22dbf67d7a71a658",
+"reference": "This seems sensible, because the Earth doesn't feel as if it's moving, does it?"
+},
+{
+"id": "en-099",
+"language": "en",
+"fleursConfig": "en_us",
+"row": 640,
+"sha256": "dd25ac71d23a0dc3741e5d6ce2d008b788c28df56fbf260e166b439ef5fa6877",
+"reference": "Plants make oxygen which humans breathe, and they take in carbon-dioxide which humans exhale (that is, breathe out)."
+}
+]
+}

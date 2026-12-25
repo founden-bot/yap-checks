@@ -1,0 +1,185 @@
+{
+  "generatedBy": "desktop/scripts/sync-brand.cjs from apps/shared/lib/lifecycle.ts",
+  "company": "Yap",
+  "typingWpm": 40,
+  "freeEndingHours": 24,
+  "code": {
+    "digits": 6,
+    "minutes": 30,
+    "attempts": 5
+  },
+  "app": {
+    "trying": {
+      "id": "trying",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "{{tryLeft}} left to try",
+      "body": "Then a free account with just your email: {{freeDays}} days, no card.",
+      "action": null
+    },
+    "trying_until": {
+      "id": "trying_until",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "{{tryLeft}} left to try",
+      "body": "Until {{tryUntil}}. Then a free account with just your email: {{freeDays}} days, no card.",
+      "action": null
+    },
+    "trying_store": {
+      "id": "trying_store",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "{{tryLeft}} of free dictation left",
+      "body": "Then try {{company}} Pro free for {{trialDays}} days.",
+      "action": null
+    },
+    "account_required": {
+      "id": "account_required",
+      "presentation": "gate",
+      "tone": "blocked",
+      "notify": false,
+      "title": "Create your free account",
+      "body": "{{freeDays}} days free. No card. Your voice never leaves this {{device}}.",
+      "action": null
+    },
+    "free": {
+      "id": "free",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "Free until {{freeUntil}}",
+      "body": "All of {{company}}, no card needed.",
+      "action": null
+    },
+    "free_ending": {
+      "id": "free_ending",
+      "presentation": "reminder",
+      "tone": "warning",
+      "notify": true,
+      "title": "Your free days end {{freeUntil}}",
+      "body": "To keep dictating after that, start your {{trialDays}}-day trial. No charge until it ends.",
+      "action": {
+        "label": "Start trial",
+        "target": "trial"
+      }
+    },
+    "free_ended": {
+      "id": "free_ended",
+      "presentation": "gate",
+      "tone": "blocked",
+      "notify": true,
+      "title": "Your {{freeDays}} free days are over",
+      "body": "Start your {{trialDays}}-day trial to keep using {{company}}. Nothing is charged for {{trialDays}} days, and you can cancel in one click.",
+      "action": {
+        "label": "Start my {{trialDays}}-day trial",
+        "target": "trial"
+      }
+    },
+    "trialing": {
+      "id": "trialing",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "Trial until {{trialEnd}}",
+      "body": "Then {{planPrice}}. Cancel any time before.",
+      "action": {
+        "label": "Manage",
+        "target": "billing"
+      }
+    },
+    "trial_ending": {
+      "id": "trial_ending",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "Your trial ends {{trialEnd}}",
+      "body": "Then {{planPrice}}, with no break in dictation.",
+      "action": {
+        "label": "Manage",
+        "target": "billing"
+      }
+    },
+    "active": {
+      "id": "active",
+      "presentation": "status",
+      "tone": "info",
+      "notify": false,
+      "title": "{{company}} Pro",
+      "body": "Renews {{periodEnd}}.",
+      "action": {
+        "label": "Manage",
+        "target": "billing"
+      }
+    },
+    "cancel_scheduled": {
+      "id": "cancel_scheduled",
+      "presentation": "reminder",
+      "tone": "warning",
+      "notify": false,
+      "title": "Your plan ends {{periodEnd}}",
+      "body": "Keep dictating until then, or keep your plan in one click.",
+      "action": {
+        "label": "Keep my plan",
+        "target": "billing"
+      }
+    },
+    "payment_required": {
+      "id": "payment_required",
+      "presentation": "gate",
+      "tone": "blocked",
+      "notify": true,
+      "title": "Your payment did not go through",
+      "body": "Update your payment method to keep dictating.",
+      "action": {
+        "label": "Update card",
+        "target": "billing"
+      }
+    },
+    "expired": {
+      "id": "expired",
+      "presentation": "gate",
+      "tone": "blocked",
+      "notify": true,
+      "title": "Your plan has ended",
+      "body": "Restart any time on the same account. Your history is still here.",
+      "action": {
+        "label": "Restart plan",
+        "target": "subscribe"
+      }
+    }
+  },
+  "milestones": [
+    {
+      "words": 1,
+      "title": "Your first dictation",
+      "body": "{{company}} works like this in every app. Hold {{shortcut}} and talk."
+    },
+    {
+      "words": 1000,
+      "title": "1,000 words dictated",
+      "body": "About {{saved}} saved compared with typing."
+    },
+    {
+      "words": 10000,
+      "title": "10,000 words dictated",
+      "body": "That is about {{saved}} you did not spend typing."
+    },
+    {
+      "words": 50000,
+      "title": "50,000 words dictated",
+      "body": "About {{saved}} saved. That is a short novel."
+    },
+    {
+      "words": 100000,
+      "title": "100,000 words dictated",
+      "body": "About {{saved}} saved with {{company}}."
+    }
+  ],
+  "recap": {
+    "title": "Your week with {{company}}",
+    "body": "{{words}} words dictated, about {{saved}} saved compared with typing."
+  }
+}

@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voice dictation</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="glass-variables.css">
+    <link rel="stylesheet" href="glass-surface.css">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        color-scheme: only light;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        font-family: -apple-system, "Helvetica Neue", system-ui, sans-serif;
+        -webkit-user-select: none;
+        user-select: none;
+        overflow: hidden;
+      }
+      #pill {
+        -webkit-app-region: no-drag;
+        touch-action: none;
+        cursor: grab;
+        position: absolute; inset: 0;
+        width: 100%; height: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+        background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--ink);
+        border: 0;
+        border-radius: 999px;
+      }
+      html[data-surface="glass"] #pill, html[data-surface="vibrancy"] #pill {
+        background: color-mix(in srgb, var(--paper) var(--glass-light-floor), transparent);
+      }
+      html[data-surface="plain"] #pill { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+      #pill.compact { padding: 0; justify-content: center; gap: 0; }
+      #pill:active, #pill:active #dot { cursor: grabbing; }
+      #pill.compact #body, #pill.compact #cancel, #pill.compact #stop-long, #pill.compact #retry, #pill.compact #history, #pill.compact #copy, #pill.compact #subscription, #pill.compact #fix { display: none; }
+      #dot { -webkit-app-region: no-drag; border: 0; cursor: pointer; width: 34px; height: 34px; flex: none; border-radius: 999px; background: transparent; display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--blue); position: relative; }
+      #pill.compact #dot { width: 82px; height: 22px; }
+      #dot:hover { background: color-mix(in srgb, var(--blue) 6%, transparent); }
+      #dot img { width: 23px; height: 23px; opacity: 1; transition: opacity 180ms ease; }
+      #pill.compact #dot img { width: 16px; height: 16px; }
+      #wave { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 78px; height: 28px; fill: currentColor; opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
+      #shortcut { display: none; font: 10px -apple-system, system-ui, sans-serif; color: var(--muted); white-space: nowrap; }
+      #pill.compact #shortcut { display: inline; }
+      #body { flex: 1; min-width: 0; }
+      #title { font-size: 13px; font-weight: 600; }
+      #meta { margin-top: 2px; color: var(--muted); }
+      #sub { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #elapsed, #meta-separator { display: none; }
+      #pill.session { padding: 10px 18px; flex-direction: column; justify-content: center; gap: 7px; }
+      #pill.session #dot { width: 78px; height: 28px; }
+      #pill.session #dot img { opacity: 0; }
+      #pill.session #wave { opacity: 1; }
+      #pill.session.busy #wave { opacity: .5; }
+      #pill.session #body { display: contents; }
+      #pill.session #title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      #pill.session #meta { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; height: 12px; flex: 0 0 12px; max-width: 100%; font: 10px -apple-system, system-ui, sans-serif; line-height: 12px; white-space: nowrap; }
+      #pill.session #sub, #pill.session #elapsed { font: inherit; }
+      #pill.recording #elapsed { display: inline; font-variant-numeric: tabular-nums; }
+      #pill.recording #meta-separator { display: inline; opacity: .5; }
+      #long-record { -webkit-app-region: no-drag; cursor: pointer; border: 0; border-radius: 999px; height: 18px; margin: -3px 0 -3px 2px; padding: 0 8px; flex: none; font: 600 10px -apple-system, system-ui, sans-serif; white-space: nowrap; color: var(--blue-deep); background: color-mix(in srgb, var(--blue) 9%, transparent); }
+      #long-record:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+      #pill.ending #long-record { color: #fff; background: var(--blue); }
+      #pill.ending #long-record:hover { background: var(--blue-deep); }
+      #pill:not(.session) #long-record { display: none; }
+      #dot:disabled { cursor: default; }
+      button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+      #cancel, #stop-long, #retry, #history, #copy, #subscription, #fix { -webkit-app-region: no-drag; cursor: pointer; border: 0; border-radius: 999px; background: transparent; color: var(--muted); padding: 8px; font-size: 12px; }
+      #cancel:hover, #stop-long:hover, #retry:hover, #history:hover, #copy:hover, #subscription:hover, #fix:hover { background: color-mix(in srgb, var(--blue) 8%, transparent); color: var(--blue-deep); }
+      #pill.access-blocked #sub { white-space: normal; }
+      #fix { white-space: nowrap; flex: none; }
+      #pill.access-blocked { gap: 6px; }
+      #pill.access-blocked #dot { display: none; }
+      #pill.session #cancel { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; padding: 0; font-size: 13px; }
+      #pill.session #stop-long { position: absolute; top: 11px; right: 11px; height: 20px; padding: 0 7px; font-size: 10px; font-weight: 600; color: var(--blue-deep); background: color-mix(in srgb, var(--blue) 10%, transparent); }
+      #pill.session #stop-long:hover { background: color-mix(in srgb, var(--blue) 18%, transparent); }
+      @media (prefers-reduced-motion: reduce) { *, *::after { animation: none !important; transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div id="pill" class="yap-glass compact" data-glass-renderer="native">
+      <button id="dot" type="button" aria-label="Open app">
+        <img src="icon.svg" alt="" width="23" height="23" draggable="false">
+        <svg id="wave" viewBox="0 0 78 32" aria-hidden="true"></svg>
+        <kbd id="shortcut"></kbd>
+      </button>
+      <div id="body" role="status">
+        <div id="title">Voice dictation</div>
+        <div id="meta"><time id="elapsed" aria-hidden="true">0:00</time><span id="meta-separator" aria-hidden="true">·</span><div id="sub">Loading&hellip;</div><button id="long-record" type="button" aria-label="Long record: keep recording past 5 minutes" hidden>Long record</button></div>
+      </div>
+      <button id="retry" type="button" hidden>Retry</button>
+      <button id="history" type="button" hidden>History</button>
+      <button id="copy" type="button" hidden>Copy</button>
+      <button id="subscription" type="button" hidden>Open</button>
+      <button id="fix" type="button" hidden>How to fix</button>
+      <button id="stop-long" type="button" aria-label="Stop and save long recording" hidden>Stop</button>
+      <button id="cancel" type="button" aria-label="Cancel dictation (Escape)" hidden>✕</button>
+    </div>
+
+    <script type="module">
+      import { polish } from "./polish.mjs";
+      import { applyWords } from "./custom-words.mjs";
+      import { createSpeechClient } from './desktop-speech-client.mjs';
+      import { speechConfig } from './speech-config.mjs';
+      import { createVoiceWave } from './wave-shape.mjs';
+      import { createPCMRecorder } from './pcm-capture.mjs';
+      import { createDictationDevices, microphoneFor } from './dictation-devices.mjs';
+
+      const DONE_DISPLAY_MS = 750;
+      const EXPLAIN_DISPLAY_MS = 4000;
+
+      const brandName = await window.verba.brandName();
+      document.title = brandName;
+      const pill = document.getElementById("pill");
+      const dot = document.getElementById("dot");
+      dot.setAttribute('aria-label', 'Open ' + brandName);
+      const titleEl = document.getElementById("title");
+      const subEl = document.getElementById("sub");
+      const cancelButton = document.getElementById("cancel");
+      const stopLongButton = document.getElementById('stop-long');
+      const longRecordButton = document.getElementById('long-record');
+      const retryButton = document.getElementById("retry");
+      const historyButton = document.getElementById("history");
+      const copyButton = document.getElementById('copy');
+      let undeliveredId = null;
+      const subscriptionButton = document.getElementById('subscription');
+      const fixButton = document.getElementById('fix');
+      const subscriptionLabel = account => account ? 'Create account' : 'Open ' + brandName;
+      subscriptionButton.textContent = subscriptionLabel(false);
+      const MIN_HEARD_SECONDS = 0.35;
+      const WINDOWS = window.verba.platform === 'win32', DEVICE = WINDOWS ? 'PC' : 'Mac';
+      function microphoneCause(error) {
+        if (error?.stage === 'context' || error?.stage === 'worklet') return 'audio';
+        const name = error?.name;
+        if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'missing';
+        if (name === 'NotAllowedError' || name === 'SecurityError') return 'refused';
+        if (name === 'NotReadableError' || name === 'AbortError') return /in use/i.test(String(error?.message || '')) ? 'busy' : 'unreadable';
+        return 'other';
+      }
+      const PRE_ROLL_SECONDS = 0.5;
+      let startingStop = null, preRoll = 0, handsFree = null, handsFreeCounted = false;
+      let warmWanted = false, warm = null, warming = null, warmGeneration = 0;
+      let sink = null;
+      let deviceInput = null;
+      let hotkey = await window.verba.hotkeyLabel();
+      let lockKey = await window.verba.lockKeyLabel(), latched = false, currentGesture = null;
+      let state = "idle";
+      const CONFIRM_CANCEL_MS = 5000;
+      let cancelAsked = false, cancelAskTimer = null;
+      let operation = 0;
+      let dictation = { applyCommands: false, languages: [], words: [] };
+      const refreshDictation = async () => { dictation = (await window.verba.dictationSettings()) ?? dictation; };
+      const wave = createVoiceWave(document.getElementById('wave'));
+      let microphones = [];
+      const deviceProducts = new Map();
+      const deviceSliders = new Map();
+      const listMicrophones = async () => {
+        try { microphones = (await navigator.mediaDevices.enumerateDevices()).filter(input => input.kind === 'audioinput'); } catch { microphones = []; }
+      };
+      const dictationDevices = createDictationDevices({
+        hid: navigator.hid,
+        onButton: input => {
+          deviceProducts.set(input.device, input.product);
+          const microphone = input.button === 'record' && input.down ? microphoneFor(microphones, input.product)?.label ?? null : null;
+          void window.verba.dictationDeviceButton?.({ device: input.device, button: input.button, down: input.down, held: input.held, gone: input.gone === true, microphone })?.catch(() => {});
+        },
+        onChange: list => {
+          for (const device of list) { deviceProducts.set(device.id, device.product); deviceSliders.set(device.id, device.slider); }
+          void listMicrophones();
+          void window.verba.dictationDevices?.(list)?.catch(() => {});
+        },
+      });
+      navigator.mediaDevices.addEventListener?.('devicechange', () => { void listMicrophones(); });
+      window.verba.onDictationDeviceMode?.(async ({ request, id, mode }) => {
+        const ok = await dictationDevices.setMode(id, mode).catch(() => false);
+        void window.verba.dictationDeviceModeDone?.(request, ok);
+      });
+      void listMicrophones().then(() => dictationDevices.start()).catch(() => {});
+      let resourcePolicy = { backend: 'wasm', blocked: false };
+      let speechPrepared = false;
+      let speechFailure = null;
+      window.verba.onSpeechFailure?.(value => { speechFailure = value; });
+      const failureLines = () => speechFailure?.title && Date.now() - speechFailure.at < 120000
+        ? [speechFailure.title, String(speechFailure.detail || '').replaceAll('{{company}}', brandName)] : null;
+      const speech = createSpeechClient((value, code, backend) => { speechPrepared = value === 'ready'; void window.verba.speechState(value, backend); }, value => { void window.verba.speechPreparation(value); }, () => ({...resourcePolicy, keepWarm: ['starting','recording'].includes(state) && !longSession, languages: dictation.languages}), metrics => { void window.verba.speechMetrics?.(metrics); });
+      let audioCtx = null;
+      let stream = null;
+      let proc = null;
+      let captureRate = speechConfig.resources.sampleRate;
+      let chunks = [];
+      let sampleCount = 0;
+      let captured = null;
+      let target = null;
+      let timer = null;
+      let resetTimer = null;
+      let micClosing = null;
+      let recovering = false;
+      let destination = 'insert';
+      let stopping = false;
+      const LIMIT_SECONDS = speechConfig.resources.maxAudioSeconds, WARN_SECONDS = 210;
+      const LONG_MAX_SECONDS = 14400, LONG_FLUSH_SECONDS = 2, LONG_NOTE_MS = 4000;
+      const TYPE_WITHIN_MS = 60000, TYPE_MAX_CHARACTERS = 100000;
+      const LONG_STALL_MS = 20000;
+      let longSession = null, extending = false, longNote = null, longNoteTimer = null, heardSeconds = 0;
+      let longTranscribing = null;
+      function formatClock(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+        return h > 0 ? h + ':' + String(m).padStart(2, '0') + ':' + String(rem).padStart(2, '0') : m + ':' + String(rem).padStart(2, '0');
+      }
+
+      let presentation = 0;
+      let presented = Promise.resolve();
+      function present(next, title, sub, offer = {}) {
+        const busy = ['starting', 'transcribing', 'preparing', 'delivering', 'cancelling'].includes(next);
+        const expanded = busy || ['recording', 'error', 'saved', 'blocked'].includes(next) || offer.explain === true;
+        const session = next === "recording" || busy;
+        const longActive = next === 'recording' && !!longSession;
+        const cancellable = !longActive && ['starting', 'recording', 'transcribing', 'preparing', 'error', 'blocked'].includes(next);
+        const keeps = audioExists() && ['recording', 'transcribing', 'preparing', 'error'].includes(next);
+        const keyCancels = ['transcribing', 'preparing'].includes(next) && destination !== 'history';
+        const hint = busy ? sub || (keyCancels ? cancelHint() : keeps ? 'Esc saves it to History' : cancellable ? 'Esc to cancel' : title) : sub;
+        const escapeAction = longTranscribing ? 'Stop transcribing. Recording stays in History' : !keeps ? 'Cancel' : next === 'error' && captured?.origin === 'history' ? 'Close. It stays in History' : destination === 'history' ? (captured?.origin === 'history' ? 'Stop transcribing' : 'Discard recording') : 'Stop and save to History';
+        cancelButton.setAttribute('aria-label', escapeAction + ' (Escape)');
+        const canRetry = next === 'error' && !!captured;
+        if (!session && pill.classList.contains('session')) {
+          subEl.textContent = next === 'success' && offer.explain !== true ? 'Done' : next === 'idle' ? sub || title : title;
+          pill.classList.toggle('recording', false);
+          cancelButton.hidden = true;
+          stopLongButton.hidden = true;
+          longRecordButton.hidden = true;
+        }
+        if (offer.extend !== true) longRecordButton.hidden = true;
+        if (next === "recording") wave.start();
+        else if (busy) wave.load();
+        const version = ++presentation;
+        const layout = async () => {
+          if (version !== presentation) return;
+          await window.verba.setExpanded(session ? offer.extend === true ? 'extend' : longActive ? 'long' : 'recording' : expanded);
+          if (version !== presentation) return;
+          pill.classList.toggle('compact', !expanded);
+          pill.classList.toggle('done-flash', !expanded && next === 'success');
+          pill.classList.toggle('recording', next === 'recording');
+          pill.classList.toggle('session', session);
+          pill.classList.toggle('busy', busy);
+          pill.classList.toggle('ending', offer.ending === true);
+          pill.classList.toggle('access-blocked', next === 'blocked' || offer.fix === true);
+          pill.setAttribute('aria-busy', String(busy));
+          titleEl.textContent = title;
+          subEl.textContent = hint;
+          if (keyCancels && hint === cancelHint() && subEl.scrollWidth > subEl.clientWidth) subEl.textContent = 'Press the key twice to cancel';
+          if (keyCancels && hint === confirmHint() && subEl.scrollWidth > subEl.clientWidth) subEl.textContent = 'Press the key again to cancel';
+          document.getElementById('shortcut').textContent = next === 'success' ? 'Done' : hotkey;
+          dot.classList.toggle('recording', next === 'recording');
+          cancelButton.hidden = !cancellable;
+          stopLongButton.hidden = !longActive;
+          longRecordButton.hidden = offer.extend !== true;
+          retryButton.hidden = !canRetry;
+          copyButton.hidden = next !== 'saved' || !undeliveredId;
+          historyButton.hidden = next !== 'saved' || !!undeliveredId;
+          subscriptionButton.hidden = next !== 'blocked';
+          subscriptionButton.textContent = subscriptionLabel(next === 'blocked' && offer.account === true);
+          fixButton.hidden = !(next === 'error' && offer.fix === true);
+        };
+        return session ? layout() : wave.stop().then(layout);
+      }
+      function setUI(next, title, sub = "", offer = {}) {
+        state = next;
+        if (!['transcribing', 'preparing'].includes(next)) forgetCancelAsk();
+        void dictationDevices.light(next === 'recording' && deviceInput ? deviceInput.id : null).catch(() => {});
+        void window.verba.recordingState(next, {gesture:currentGesture, locked:latched});
+        presented = present(next, title, sub, offer);
+        if (FREE_STATES.includes(next)) void syncWarm();
+      }
+      function showRecording() {
+        const ending = !longSession && heardSeconds >= WARN_SECONDS;
+        setUI('recording', longSession ? 'Long recording' : 'Recording', longNote ?? (ending ? 'Stops automatically at ' + formatClock(LIMIT_SECONDS) : recordHint()),
+          { extend: !longSession && (latched || ending), ending });
+      }
+      function noteRecording(text) {
+        longNote = text;
+        clearTimeout(longNoteTimer);
+        longNoteTimer = setTimeout(() => { longNote = null; if (state === 'recording' && !stopping) showRecording(); }, LONG_NOTE_MS);
+        showRecording();
+      }
+      const pressedName = () => deviceInput ? 'Record' : hotkey;
+      function recordHint() {
+        if (!latched && deviceInput && deviceSliders.get(deviceInput.id) === 'international') return 'Slide to STOP when done';
+        return latched ? 'Press ' + pressedName() + ' when done' : 'Let go when done';
+      }
+      function cancelHint() { return 'Press ' + hotkey + ' twice to cancel'; }
+      function confirmHint() { return 'Press ' + hotkey + ' again to cancel'; }
+      function audioExists() { return state === 'recording' || stopping || !!captured; }
+      function processingUI(phase, audio) {
+        if (destination === 'history') {
+          if (audio?.origin === 'history') setUI(phase, 'Transcribing a saved recording', 'Transcribing · Esc stops');
+          else setUI(phase, 'Saving to History', 'Saving · Esc again discards');
+          return;
+        }
+        const limited = audio?.stopReason === 'duration-limit';
+        const why = limited ? 'Stopped at ' + LIMIT_SECONDS / 60 + ' minutes' : '';
+        if (phase === 'preparing') setUI('preparing', 'Preparing speech recognition', why);
+        else setUI('transcribing', 'Processing dictation', why);
+      }
+      function idle(message) { setUI("idle", brandName, message || idleHint()); }
+      function idleHint() { return 'Hold ' + hotkey + ' to dictate'; }
+      function resetLater(ms = DONE_DISPLAY_MS) {
+        clearTimeout(resetTimer);
+        const version = presentation;
+        void presented.then(() => {
+          if (version === presentation) resetTimer = setTimeout(idle, ms);
+        });
+      }
+      async function releaseMic() {
+        clearInterval(timer);
+        const context = audioCtx;
+        try { proc?.dispose(); } catch {}
+        stream?.getTracks().forEach(track => track.stop());
+        proc = null; stream = null; audioCtx = null;
+        if (context && context.state !== "closed") {
+          micClosing = context.close().finally(() => { micClosing = null; });
+        }
+        if (micClosing) await micClosing;
+      }
+      async function recover({ reason }) {
+        if (recovering) return;
+        recovering = true;
+        const previous = state;
+        const wasLong = longSession;
+        const wasLongJob = longTranscribing;
+        longSession = null;
+        longTranscribing = null;
+        operation++;
+        stopping = false;
+        clearTimeout(resetTimer);
+        speech.dispose();
+        setUI('cancelling', 'Stopping dictation');
+        try { await proc?.finish(); } catch { /* Keep PCM already received on interruption. */ }
+        if (wasLong) {
+          await finishLongBuffer(wasLong);
+          const finished = await window.verba.longRecordFinish?.().catch(() => null);
+          chunks = []; captured = null;
+          wave.dispose();
+          try {
+            await releaseMic();
+            resourcePolicy = await window.verba.healthPolicy();
+            if (finished?.kept) {
+              setUI('saved', reason === 'microphone-disconnected' ? 'Microphone disconnected' : reason === 'sleep' ? 'Paused during sleep' : 'Audio saved in History', 'Retry it in History anytime');
+              resetLater(8000);
+            } else {
+              setUI('error', reason === 'sleep' ? 'Paused during sleep' : 'Recording interrupted', 'Please record again. Saved history is safe.');
+              resetLater(8000);
+            }
+            await presented;
+            await window.verba.recovered();
+          } finally { recovering = false; }
+          return;
+        }
+        if (wasLongJob) {
+          chunks = []; captured = null;
+          wave.dispose();
+          try {
+            await releaseMic();
+            resourcePolicy = await window.verba.healthPolicy();
+            void window.verba.longRecordComplete?.({ id: wasLongJob.id, outcome: 'failed' });
+            setUI('saved', 'Audio saved in History', 'Retry it there anytime');
+            resetLater(8000);
+            await presented;
+            await window.verba.recovered();
+          } finally { recovering = false; }
+          return;
+        }
+        if (!captured && ['recording','transcribing'].includes(previous) && sampleCount >= captureRate * MIN_HEARD_SECONDS) {
+          const data = new Float32Array(sampleCount);
+          let offset = 0;
+          for (const chunk of chunks) { data.set(chunk, offset); offset += chunk.length; }
+          captured = { data, rate: captureRate, processingStartedAt: Date.now() };
+          target = null;
+        }
+        chunks = [];
+        if (previous === 'delivering') captured = null;
+        wave.dispose();
+        try {
+          await releaseMic();
+          resourcePolicy = await window.verba.healthPolicy();
+          const kept = destination === 'history' && captured ? captured : null;
+          const keptId = kept ? await persist(kept) : null;
+          const savedId = !kept && captured ? await keepInHistory(captured) : null;
+          if (['idle','success','saved'].includes(previous) && !captured) {
+            idle();
+          } else if (previous === 'delivering') {
+            setUI('saved', 'Check dictation history', destination === 'history' ? 'Saving was interrupted' : 'Insertion was interrupted');
+          } else if (keptId) {
+            captured = null;
+            void window.verba.keptRecording({ id: keptId, outcome: 'failed' });
+            setUI('saved', 'Audio saved in History', 'Retry it there anytime');
+            resetLater(8000);
+          } else if (captured) {
+            setUI('error', reason.includes('memory') ? 'Paused to free memory' : reason === 'microphone-disconnected' ? 'Microphone disconnected' : 'Dictation interrupted', savedId ? IN_HISTORY_HINT : destination === 'history' ? 'Retry, or Esc to discard' : 'Retry, or Esc to save in History');
+          } else {
+            setUI('error', reason === 'sleep' ? 'Paused during sleep' : 'Dictation interrupted', 'Please record again. Saved history is safe.');
+            resetLater(8000);
+          }
+          await presented;
+          await window.verba.recovered();
+        } finally { recovering = false; }
+      }
+      const reportStep = kind => { void window.verba.dictationStep?.(kind)?.catch(() => {}); };
+      const AUDIBLE = 10 ** (-50 / 20);
+      function loudest(data, rate) {
+        const frame = Math.max(1, Math.round(rate * 0.08));
+        let top = 0;
+        for (let start = 0; start < data.length; start += frame) {
+          const end = Math.min(start + frame, data.length);
+          let sum = 0;
+          for (let index = start; index < end; index++) sum += data[index] * data[index];
+          top = Math.max(top, Math.sqrt(sum / (end - start)));
+        }
+        return top;
+      }
+      const reportNoWords = audio => { if (audio.origin !== 'history') reportStep(loudest(audio.data, audio.rate) < AUDIBLE ? 'quiet' : 'no-words'); };
+      const FREE_STATES = ['idle', 'success', 'error', 'saved', 'blocked'];
+      const recordSample = samples => { chunks.push(samples); sampleCount += samples.length; wave.sample(samples); };
+      const DICTATION_AUDIO = { channelCount: 1, echoCancellation: true, noiseSuppression: true };
+      async function openCapture(live, times, progress, { counting = true, constraints = DICTATION_AUDIO, onChunk = samples => sink?.(samples) } = {}) {
+        let nextStream = null, context = null, recorder = null, opening = 'microphone';
+        const timed = async (key, work) => { const began = performance.now(); progress.stage = opening = key; try { return await work(); } finally { times[key + 'Ms'] += performance.now() - began; } };
+        const close = () => {
+          try { recorder?.dispose(); } catch {}
+          nextStream?.getTracks().forEach(track => track.stop());
+          if (context && context.state !== 'closed') void context.close().catch(() => {});
+        };
+        try {
+          const deviceId = constraints === DICTATION_AUDIO && deviceInput ? microphoneFor(microphones, deviceInput.product)?.deviceId : null;
+          nextStream = await timed('microphone', () => navigator.mediaDevices.getUserMedia({ audio: deviceId ? { ...constraints, deviceId: { exact: deviceId } } : constraints })
+            .catch(error => { if (deviceId && error?.name === 'OverconstrainedError') return navigator.mediaDevices.getUserMedia({ audio: constraints }); throw error; }));
+          if (!live()) { close(); return null; }
+          opening = 'context';
+          context = new AudioContext({ sampleRate: speechConfig.resources.sampleRate });
+          await timed('context', () => context.resume());
+          if (!live()) { close(); return null; }
+          const source = context.createMediaStreamSource(nextStream);
+          recorder = await timed('worklet', () => createPCMRecorder(context, source, {
+            maxSamples: context.sampleRate * LIMIT_SECONDS, counting,
+            onChunk,
+            onLimit: () => { if (state === 'recording' && proc === recorder) void stopAndTranscribe('duration-limit'); },
+            onError: () => {
+              if (state === 'recording' && proc === recorder) void recover({ reason: 'capture-interrupted' });
+              else if (warm?.recorder === recorder) coolMicrophone();
+            },
+          }));
+          if (!live()) { close(); return null; }
+          return { stream: nextStream, context, recorder, close };
+        } catch (error) {
+          close();
+          if (error && typeof error === 'object') { try { error.stage = opening; } catch { /* a frozen error keeps its name */ } }
+          throw error;
+        }
+      }
+      let native = null;
+      function nativeRecorder(gesture) {
+        const capture = { gesture, ended: false, failed: false, finishing: null, resolve: null, reject: null, timer: null };
+        const settle = error => { clearTimeout(capture.timer); if (error) capture.reject?.(error); else capture.resolve?.(); capture.resolve = capture.reject = null; };
+        capture.end = () => { capture.ended = true; settle(); };
+        capture.fail = () => { capture.failed = true; settle(new Error('Audio capture interrupted')); };
+        capture.recorder = {
+          native: true,
+          arm() {},
+          extend() { if (!capture.ended && !capture.failed) void window.verba.nativeCaptureExtend?.(gesture); },
+          finish() {
+            if (capture.failed) return Promise.reject(new Error('Audio capture interrupted'));
+            if (capture.ended) return Promise.resolve();
+            capture.finishing ||= new Promise((resolve, reject) => {
+              capture.resolve = resolve; capture.reject = reject;
+              capture.timer = setTimeout(() => capture.fail(), 2500);
+              void window.verba.nativeCaptureStop?.(gesture, false);
+            });
+            return capture.finishing;
+          },
+          dispose() {
+            if (native === capture) native = null;
+            if (!capture.ended && !capture.failed) void window.verba.nativeCaptureStop?.(gesture, true);
+            capture.ended = true; settle(new Error('Audio capture was cancelled'));
+          },
+        };
+        return capture;
+      }
+      const SILENT_SAMPLES = speechConfig.resources.sampleRate / 2;
+      window.verba.onNativePcm?.((gesture, samples) => {
+        const capture = native;
+        if (capture?.gesture !== gesture || capture.ended || !ArrayBuffer.isView(samples)) return;
+        const block = new Float32Array(samples);
+        if (!capture.sounded) {
+          if (block.some(value => value !== 0)) capture.sounded = true;
+          else if ((capture.zeros = (capture.zeros || 0) + block.length) >= SILENT_SAMPLES && state === 'recording' && proc === capture.recorder) {
+            capture.recorder.dispose(); void window.verba.nativeCaptureSilent?.();
+            chunks = []; sampleCount = preRoll = 0;
+            void openOwnMicrophone(operation);
+            return;
+          }
+        }
+        sink?.(block);
+      });
+      window.verba.onNativeCapture?.(value => {
+        const capture = native;
+        if (!capture || (value?.gesture !== null && value?.gesture !== capture.gesture)) return;
+        const recording = state === 'recording' && proc === capture.recorder;
+        if (value.status === 'ended') {
+          capture.end(); native = null;
+          if (recording && value.reason === 'limit') void stopAndTranscribe('duration-limit');
+          else if (recording && !capture.finishing && value.reason !== 'none') void recover({ reason: 'capture-interrupted' });
+        } else if (value.status === 'failed') {
+          const heard = sampleCount - preRoll > 0;
+          capture.fail(); native = null;
+          if (proc !== capture.recorder || !['starting', 'recording'].includes(state)) return;
+          if (!heard) void openOwnMicrophone(operation);
+          else void recover({ reason: 'capture-interrupted' });
+        }
+      });
+      async function openOwnMicrophone(id) {
+        const times = { microphoneMs: 0, contextMs: 0, workletMs: 0 };
+        try {
+          const opened = await openCapture(() => id === operation && ['starting', 'recording'].includes(state), times, {});
+          if (!opened) return;
+          stream = opened.stream; audioCtx = opened.context; proc = opened.recorder; captureRate = audioCtx.sampleRate;
+          if (longSession) proc.extend?.(LONG_MAX_SECONDS);
+          watchTracks(id);
+        } catch (error) {
+          if (id !== operation) return;
+          await releaseMic();
+          chunks = []; sampleCount = preRoll = 0;
+          await microphoneFailed(id, error);
+        }
+      }
+      async function microphoneFailed(id, error) {
+        const cause = microphoneCause(error);
+        console.error('Microphone unavailable', error?.name, cause);
+        let words = null;
+        try { words = await window.verba.microphoneFailed?.({ cause, name: String(error?.name || ''), stage: String(error?.stage || 'microphone') }); } catch { /* the plain words below */ }
+        if (id !== operation) return;
+        setUI('error', words?.title || 'Microphone unavailable', String(words?.detail || 'Open ' + brandName + ' to see how to fix it').replaceAll('{{company}}', brandName), { fix: true });
+      }
+      function watchTracks(id) {
+        for (const track of stream?.getAudioTracks?.() || []) track.addEventListener('ended', () => {
+          if (id === operation && state === 'recording') {
+            void window.verba.recordingEvent?.('capture-interrupted','microphone-disconnected');
+            void recover({reason:'microphone-disconnected'});
+          }
+        }, {once:true});
+      }
+      function ringSample(samples) {
+        if (!warm) return;
+        warm.ring.push(samples); warm.ringCount += samples.length;
+        const keep = PRE_ROLL_SECONDS * warm.context.sampleRate;
+        while (warm.ring.length > 1 && warm.ringCount - warm.ring[0].length >= keep) warm.ringCount -= warm.ring.shift().length;
+      }
+      async function syncWarm() {
+        if (!warmWanted) { coolMicrophone(); return; }
+        if (warm || warming || recovering || !FREE_STATES.includes(state)) return;
+        const generation = ++warmGeneration;
+        const times = { microphoneMs: 0, contextMs: 0, workletMs: 0 };
+        warming = openCapture(() => warmWanted && generation === warmGeneration && FREE_STATES.includes(state), times, {}, { counting: false })
+          .then(capture => {
+            if (!capture) return;
+            warm = { ...capture, ring: [], ringCount: 0 };
+            sink = ringSample;
+            for (const track of capture.stream.getAudioTracks?.() || []) track.addEventListener('ended', () => { if (warm?.stream === capture.stream) coolMicrophone(); }, { once: true });
+          })
+          .catch(() => {})
+          .finally(() => { warming = null; });
+      }
+      function coolMicrophone() {
+        warmGeneration++;
+        if (!warm) return;
+        if (sink === ringSample) sink = null;
+        warm.close(); warm = null;
+      }
+      window.verba.onMicrophoneWarm?.(value => { warmWanted = value; void syncWarm(); });
+      const PROBE_MS = 1500, SIGNAL = 1e-6;
+      async function probeMicrophone() {
+        if (recovering || !FREE_STATES.includes(state) || warming) return null;
+        if (warm) return 'heard';
+        let found = false, finish = null;
+        const listened = new Promise(resolve => { finish = resolve; });
+        const hear = samples => { if (!found && samples.some(sample => Math.abs(sample) > SIGNAL)) { found = true; finish(); } };
+        const live = () => FREE_STATES.includes(state) && !recovering;
+        let capture;
+        try {
+          capture = await openCapture(live, { microphoneMs: 0, contextMs: 0, workletMs: 0 }, {},
+            { counting: false, constraints: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false }, onChunk: hear });
+        } catch (error) {
+          return microphoneCause(error);
+        }
+        if (!capture) return null;
+        const timer = setTimeout(() => finish(), PROBE_MS);
+        const watch = setInterval(() => { if (!live()) finish(); }, 50);
+        await listened;
+        clearTimeout(timer); clearInterval(watch); capture.close();
+        return found ? 'heard' : live() ? 'silent' : null;
+      }
+      window.verba.onMicrophoneProbe?.(id => { void probeMicrophone().catch(() => 'silent').then(found => window.verba.microphoneProbed(id, found)); });
+      async function checkResources() {
+        resourcePolicy = await window.verba.healthPolicy();
+        if (resourcePolicy.blocked) throw new Error('Your ' + DEVICE + ' needs a moment to recover. Try again shortly.');
+      }
+      async function cancel(reason = 'cancel-button', message = 'Cancelled') {
+        if (recovering || !["starting", "recording", "transcribing", "preparing", "error", "blocked"].includes(state)) return;
+        void window.verba.recordingEvent?.('capture-cancel', reason);
+        const id = ++operation;
+        clearTimeout(resetTimer);
+        if (!quietPreparing) dropSpeech();
+        setUI("cancelling", "Cancelling…");
+        await releaseMic();
+        if (id !== operation) return;
+        chunks = []; captured = null; destination = 'insert'; stopping = false;
+        idle(message);
+      }
+      function persist(audio) {
+        if (audio.origin === 'history') return Promise.resolve(audio.savedId);
+        audio.saving ||= window.verba.keepAudio(audio.data, audio.rate, { recordingMs: audio.data.length / audio.rate * 1000 })
+          .then(result => result?.id || null, () => null);
+        return audio.saving;
+      }
+      const IN_HISTORY_HINT = 'Saved in History · Retry anytime';
+      async function keepInHistory(audio) {
+        const id = await persist(audio);
+        if (id) { audio.origin = 'history'; audio.savedId = id; }
+        return id;
+      }
+      async function keep(reason) {
+        const audio = captured;
+        if (!audio && !stopping) return cancel(reason);
+        void window.verba.recordingEvent?.('capture-keep', reason);
+        destination = 'history';
+        if (state === 'error') { if (audio) { void persist(audio); await transcribe(); } return; }
+        processingUI(state, audio);
+        if (audio) void persist(audio);
+      }
+      async function discard(reason) {
+        const audio = captured;
+        await cancel(reason, audio?.origin === 'history' ? 'Stopped. It stays in History' : 'Discarded');
+        if (!audio) return;
+        const id = audio.origin === 'history' ? audio.savedId : await audio.saving;
+        if (id) void window.verba.keptRecording({ id, outcome: audio.origin === 'history' ? 'stopped' : 'discard' });
+      }
+      async function escape(reason) {
+        if (recovering) return;
+        if (longSession && state === 'recording') return;
+        if (longTranscribing && ['transcribing', 'preparing'].includes(state)) {
+          const job = longTranscribing;
+          longTranscribing = null;
+          await cancel(reason, 'Stopped. It stays in History');
+          void window.verba.longRecordComplete?.({ id: job.id, outcome: 'stopped' });
+          return;
+        }
+        if (state === 'recording') return stopAndTranscribe(reason, true);
+        if (state === 'error' && captured?.origin === 'history') return cancel(reason, 'It stays in History');
+        if (audioExists() && ['transcribing', 'preparing', 'error'].includes(state)) return destination === 'history' ? discard(reason) : keep(reason);
+        return cancel(reason);
+      }
+      async function finishKept(audio, id, result) {
+        captured = null;
+        setUI('delivering', 'Saving to History');
+        const savedId = await persist(audio);
+        if (id !== operation) return;
+        const timing = { recordingMs: audio.data.length / audio.rate * 1000, processingMs: Date.now() - audio.processingStartedAt };
+        if (result.outcome === 'text') {
+          const saved = await window.verba.keptRecording({ id: savedId, outcome: 'text', text: result.text, rawText: result.rawText, timing }).catch(() => false);
+          if (id !== operation) return;
+          if (saved) { setUI('saved', 'Saved in History', 'Not typed. Copy it from History'); resetLater(5000); return; }
+          captured = audio;
+          setUI('error', 'Couldn’t save to History', 'Retry, or Esc to discard');
+          return;
+        }
+        if (result.outcome === 'no-speech') {
+          if (audio.origin === 'history') { void window.verba.keptRecording({ id: savedId, outcome: 'no-speech' }); setUI('saved', 'No speech found', 'The recording stays in History'); resetLater(5000); return; }
+          if (savedId) void window.verba.keptRecording({ id: savedId, outcome: 'discard' });
+          setUI('success', 'No speech detected', 'Try again a little closer to the mic', {explain:true}); resetLater(EXPLAIN_DISPLAY_MS); return;
+        }
+        if (savedId) {
+          void window.verba.keptRecording({ id: savedId, outcome: 'failed' });
+          setUI('saved', 'Audio saved in History', 'Retry it there anytime'); resetLater(5000); return;
+        }
+        captured = audio;
+        setUI('error', 'Couldn’t transcribe yet', 'Retry, or Esc to discard');
+      }
+      async function startRecording(input = {}) {
+        if (recovering || !FREE_STATES.includes(state)) return;
+        reportStep('pressed');
+        const id = ++operation;
+        startingStop = null; handsFree = null; handsFreeCounted = false;
+        clearTimeout(resetTimer);
+        captured = null; target = null; chunks = []; sampleCount = 0; preRoll = 0; destination = 'insert'; undeliveredId = null; stopping = false;
+        native?.recorder.dispose();
+        const startupBegan = performance.now();
+        const times = { policyMs:0, authorizationMs:0, formattingMs:0, microphoneMs:0, contextMs:0, workletMs:0, nativeMs:0 };
+        const checksProgress = { stage: 'authorization' }, captureProgress = { stage: 'microphone' };
+        let checksDone = 0, captureDone = 0;
+        const helper = input.native === true && Number.isSafeInteger(currentGesture) ? nativeRecorder(currentGesture) : null;
+        const ready = helper ? null : warm;
+        if (ready) { warmGeneration++; warm = null; chunks = ready.ring; sampleCount = preRoll = ready.ringCount; }
+        if (helper) native = helper;
+        sink = recordSample;
+        const report = outcome => void window.verba.recordingStartup?.({ ...times, startupMs: performance.now() - startupBegan, outcome, warm: !!ready, native: !!helper,
+          stage: helper ? 'native' : captureDone >= checksDone ? captureProgress.stage : checksProgress.stage });
+        void window.verba.healthPolicy().then(policy => { if (policy) resourcePolicy = policy; }).catch(() => {});
+        if (helper) {
+          void refreshDictation().catch(() => {});
+          proc = helper.recorder; stream = null; audioCtx = null; captureRate = speechConfig.resources.sampleRate;
+          began(id, report);
+          return;
+        }
+        setUI("starting", "Loading…");
+        const timed = async (key, work) => { const began = performance.now(); checksProgress.stage = key; try { return await work(); } finally { times[key + 'Ms'] += performance.now() - began; } };
+        const drop = () => { ready?.close(); if (sink === recordSample) sink = null; chunks = []; sampleCount = preRoll = 0; };
+        let allowed = input.access && typeof input.access.allowed === 'boolean' ? input.access : null;
+        if (!allowed) {
+          try { allowed = await timed('authorization', () => window.verba.authorize()); }
+          catch { allowed = null; }
+        }
+        checksDone = performance.now();
+        if (id !== operation) { drop(); report('cancelled'); return; }
+        if (!allowed?.allowed) {
+          drop(); setUI('blocked', allowed?.title || 'Check subscription access', allowed?.detail || 'Open Settings to restore dictation.', { account: allowed?.state === 'account_required' });
+          report('blocked'); return;
+        }
+        const checks = timed('formatting', refreshDictation).finally(() => { checksDone = performance.now(); });
+        const capture = (ready ? Promise.resolve(ready) : openCapture(() => id === operation, times, captureProgress))
+          .finally(() => { captureDone = performance.now(); });
+        const [, opened] = await Promise.allSettled([checks, capture]);
+        const unused = () => { if (opened.status === 'fulfilled' && opened.value) opened.value.close(); if (sink === recordSample) sink = null; chunks = []; sampleCount = preRoll = 0; };
+        if (id !== operation) { unused(); report('cancelled'); return; }
+        if (opened.status === 'rejected' || !opened.value) {
+          unused();
+          report('error');
+          await microphoneFailed(id, opened.status === 'rejected' ? opened.reason : null);
+          return;
+        }
+        stream = opened.value.stream; audioCtx = opened.value.context; proc = opened.value.recorder; captureRate = audioCtx.sampleRate;
+        if (ready) proc.arm?.();
+        watchTracks(id);
+        began(id, report);
+      }
+      function began(id, report) {
+        const started = performance.now();
+        document.getElementById('elapsed').textContent = '0:00';
+        heardSeconds = 0; extending = false; longNote = null; clearTimeout(longNoteTimer);
+        showRecording();
+        countHandsFree();
+        report(startingStop ? 'cancelled' : 'ready');
+        void speech.wake().catch(() => {});
+        clearInterval(timer);
+        timer = setInterval(() => {
+          const seconds = Math.floor((performance.now() - started) / 1000), warned = heardSeconds >= WARN_SECONDS;
+          heardSeconds = seconds;
+          document.getElementById('elapsed').textContent = formatClock(seconds);
+          if (longSession) {
+            if (performance.now() - longSession.heardAt >= LONG_STALL_MS) void recover({ reason: 'microphone-disconnected' });
+            return;
+          }
+          if (seconds >= LIMIT_SECONDS) { if (!extending) void stopAndTranscribe('duration-limit'); }
+          else if (!warned && seconds >= WARN_SECONDS) showRecording();
+        }, 250);
+        if (startingStop) void stopAndTranscribe(startingStop, false, true);
+      }
+      function forgetCancelAsk() { cancelAsked = false; clearTimeout(cancelAskTimer); cancelAskTimer = null; }
+      function pressWhileProcessing(input) {
+        if (recovering || !['transcribing', 'preparing'].includes(state)) return;
+        if (Number.isSafeInteger(input?.gesture)) { currentGesture = input.gesture; latched = false; }
+        if (input?.native === true && Number.isSafeInteger(input?.gesture)) void window.verba.nativeCaptureStop?.(input.gesture, true);
+        if (cancelAsked) { forgetCancelAsk(); cancelProcessing(); return; }
+        const phase = state;
+        setUI(phase, 'Cancel this dictation?', confirmHint());
+        cancelAsked = true;
+        clearTimeout(cancelAskTimer);
+        cancelAskTimer = setTimeout(() => {
+          cancelAskTimer = null; cancelAsked = false;
+          if (state === phase && captured) processingUI(phase, captured);
+          else if (state === phase && longTranscribing) setUI(phase, 'Transcribing long recording', longTranscribing.hint);
+        }, CONFIRM_CANCEL_MS);
+      }
+      function cancelProcessing() {
+        if (recovering || !['transcribing', 'preparing'].includes(state)) return;
+        if (longTranscribing) {
+          const job = longTranscribing;
+          longTranscribing = null;
+          void window.verba.longRecordComplete?.({ id: job.id, outcome: 'stopped' });
+          void cancel('key-press', 'Cancelled. It stays in History');
+          return;
+        }
+        const audio = captured, kept = destination === 'history';
+        if (kept && audio) void persist(audio).then(savedId => { if (savedId) void window.verba.keptRecording({ id: savedId, outcome: audio.origin === 'history' ? 'stopped' : 'failed' }); });
+        void cancel('key-press', kept || audio?.origin === 'history' ? 'Cancelled. It stays in History' : 'Cancelled');
+      }
+      function dropSpeech() { speech.abandon?.(); }
+      const BUSY_WAIT_MS = 60000, BUSY_SHOWN_MS = 1500;
+      async function waitForRoom(id, audio) {
+        const began = performance.now();
+        let shown = false;
+        for (;;) {
+          resourcePolicy = (await window.verba.healthPolicy()) ?? resourcePolicy;
+          if (id !== operation) return false;
+          if (!resourcePolicy.blocked || (speechPrepared && !resourcePolicy.paused)) { if (shown) processingUI('transcribing', audio); return true; }
+          const waited = performance.now() - began;
+          if (resourcePolicy.paused || waited >= BUSY_WAIT_MS) throw Object.assign(new Error('Busy'), { busy: true });
+          if (!shown && waited >= BUSY_SHOWN_MS) { shown = true; setUI(state, 'Your ' + DEVICE + ' is busy', DEVICE + ' busy, still trying…'); }
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          if (id !== operation) return false;
+        }
+      }
+      function showDelivery(delivery) {
+        const inserted = ['inserted', 'sent', 'copied'].includes(delivery.status);
+        undeliveredId = !inserted && delivery.copyable ? delivery.id : null;
+        setUI(inserted ? 'success' : 'saved', inserted ? ({ sent: 'Text sent ✓', copied: 'Copied ✓' }[delivery.status] || 'Your words are in ✓') : undeliveredId ? 'Not typed. Copy, then paste' : 'Saved in history',
+          inserted ? (delivery.status === 'copied' ? 'Press ⌘V to paste' : '') : ({
+            'permission-required': 'Enable Accessibility in the app',
+            'focus-changed': 'The active app or cursor changed',
+            'no-text-field': 'Couldn’t find the active text field',
+            'accessibility-unavailable': 'The editor didn’t respond',
+            'protected-field': 'This field is protected',
+            'shortcut-held': 'Release the shortcut keys to insert',
+            'unavailable': 'Couldn’t reach the active editor',
+          }[delivery.status] || 'Your dictation is available in the app'));
+        resetLater(inserted && delivery.status !== 'copied' ? DONE_DISPLAY_MS : 5000);
+      }
+      async function transcribe() {
+        if (recovering || !captured || !['error','transcribing'].includes(state)) return;
+        const id = ++operation;
+        const audio = captured;
+        let preparingModel = false;
+        processingUI('transcribing', audio);
+        try {
+          if (!await waitForRoom(id, audio)) return;
+          if (id !== operation) return;
+          let samples = audio.data;
+          if (audio.rate !== speechConfig.resources.sampleRate) {
+            const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(audio.data.length * 16000 / audio.rate)), 16000);
+            const buffer = offline.createBuffer(1, audio.data.length, audio.rate);
+            buffer.getChannelData(0).set(audio.data);
+            const source = offline.createBufferSource();
+            source.buffer = buffer; source.connect(offline.destination); source.start(0);
+            samples = (await offline.startRendering()).getChannelData(0);
+          }
+          const limit = speechConfig.resources.sampleRate * speechConfig.resources.maxAudioSeconds;
+          if (samples.length > limit) samples = samples.subarray(0, limit);
+          if (id !== operation) return;
+          if (!speechPrepared) {
+            processingUI('preparing', audio);
+            preparingModel = true;
+            await speech.prepare();
+            preparingModel = false;
+            if (id !== operation) return;
+            processingUI('transcribing', audio);
+          }
+          const result = await speech.transcribe(new Float32Array(samples));
+          if (id !== operation) return;
+          const rawText = result?.text || "";
+          const clean = applyWords(polish(rawText, { language: result?.language || 'auto', languages: dictation.languages, applyCommands: dictation.applyCommands }), dictation.words);
+          if (!clean) reportNoWords(audio);
+          if (destination === 'history') { await finishKept(audio, id, clean ? { outcome: 'text', text: clean, rawText } : { outcome: 'no-speech' }); return; }
+          if (!clean) { captured = null; setUI("success", "No speech detected", "Try again a little closer to the mic"); resetLater(); return; }
+          setUI('delivering', 'Inserting dictation');
+          const resolvedTarget = await target;
+          if (id !== operation) return;
+          const delivery = await window.verba.insert(clean, resolvedTarget, { recordingMs: audio.data.length / audio.rate * 1000, processingMs: Date.now() - audio.processingStartedAt }, rawText, audio.origin === 'history' ? audio.savedId : undefined);
+          if (id !== operation) return;
+          captured = null;
+          showDelivery(delivery);
+        } catch (error) {
+          if (id !== operation) return;
+          console.error("Transcription failed", error.name);
+          if (audio.origin !== 'history' && !audio.failureReported && !error.busy) { audio.failureReported = true; reportStep('failed'); }
+          speech.dispose();
+          if (destination === 'history') { await finishKept(audio, id, { outcome: 'failed' }); return; }
+          const savedId = await keepInHistory(audio);
+          if (id !== operation) return;
+          const hint = savedId ? IN_HISTORY_HINT : 'Retry, or Esc to save in History';
+          if (error.busy) { setUI('error', 'Your ' + DEVICE + ' is still busy', hint); return; }
+          const why = preparingModel ? failureLines() : null;
+          setUI("error", why?.[0] ?? "Couldn’t transcribe yet", hint);
+        }
+      }
+      async function stopAndTranscribe(reason, keepIt = false, whileStarting = false) {
+        if (state !== "recording") return;
+        if (longSession) return stopLongRecording(reason);
+        void window.verba.recordingEvent?.(keepIt ? 'capture-keep' : 'capture-stop', reason);
+        if (keepIt) destination = 'history';
+        stopping = true;
+        processingUI('transcribing', { stopReason: reason });
+        const id = operation;
+        const processingStartedAt = Date.now();
+        const targetPromise = keepIt ? null : window.verba.captureTarget();
+        const rate = captureRate;
+        try { await proc.finish(); }
+        catch { stopping = false; if (id === operation) await recover({ reason: 'capture-interrupted' }); return; }
+        stopping = false;
+        if (id !== operation) return;
+        const length = chunks.reduce((total, chunk) => total + chunk.length, 0);
+        const data = new Float32Array(length);
+        let offset = 0;
+        for (const chunk of chunks) { data.set(chunk, offset); offset += chunk.length; }
+        chunks = [];
+        const tooShort = length - preRoll < rate * MIN_HEARD_SECONDS, silent = !tooShort && !data.some(sample => Math.abs(sample) >= 0.0001);
+        const audio = { data, rate, processingStartedAt, stopReason: reason };
+        captured = tooShort || silent ? null : audio;
+        await releaseMic();
+        target = targetPromise;
+        if (id !== operation) return;
+        if (tooShort) {
+          if (destination === 'history') { idle('Cancelled'); return; }
+          reportStep(whileStarting && reason === 'key-release' ? 'released-starting' : 'released-early');
+          setUI('success', 'A little too short', reason === 'key-release' ? 'Hold ' + pressedName() + ' while you speak' : 'Start again and say a few words', {explain:true}); resetLater(EXPLAIN_DISPLAY_MS);
+          return;
+        }
+        if (silent) {
+          reportStep('silent');
+          setUI("success", "No audio detected", "Check your microphone input and try again");
+          resetLater();
+          return;
+        }
+        if (destination === 'history') void persist(audio);
+        await transcribe();
+      }
+      function flushLongBuffer(session, everything = false) {
+        session.flushing = session.flushing.then(async () => {
+          while (session.bufferSamples >= (everything ? 1 : session.rate * LONG_FLUSH_SECONDS)) {
+            let count = 0, size = 0;
+            while (count < session.buffer.length && size < session.rate * 10) size += session.buffer[count++].length;
+            const block = new Float32Array(size);
+            let offset = 0;
+            for (const chunk of session.buffer.slice(0, count)) { block.set(chunk, offset); offset += chunk.length; }
+            const written = await window.verba.longRecordChunk?.(block).catch(() => null);
+            if (!written?.ok) { session.refusedAt = performance.now(); return; }
+            session.buffer.splice(0, count); session.bufferSamples -= size;
+            if (written.limitReached && !session.limitReached && longSession === session && state === 'recording') {
+              session.limitReached = true;
+              void stopLongRecording('duration-limit');
+            }
+          }
+        });
+        return session.flushing;
+      }
+      async function finishLongBuffer(session) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          await flushLongBuffer(session, true);
+          if (!session.bufferSamples) return;
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+      }
+      function recordLongSample(session, samples) {
+        wave.sample(samples);
+        session.heardAt = performance.now();
+        session.buffer.push(samples);
+        session.bufferSamples += samples.length;
+        if (session.bufferSamples >= session.rate * LONG_FLUSH_SECONDS && session.heardAt - session.refusedAt >= LONG_FLUSH_SECONDS * 1000) void flushLongBuffer(session);
+      }
+      async function extendRecording() {
+        if (recovering || state !== 'recording' || longSession || extending || stopping) return;
+        const id = operation;
+        extending = true;
+        proc?.extend?.(LONG_MAX_SECONDS);
+        const started = await window.verba.longRecordStart?.(captureRate).catch(() => null);
+        if (id === operation) extending = false;
+        const live = id === operation && state === 'recording' && !stopping;
+        if (!live || !started?.id) {
+          if (started?.id) void window.verba.longRecordFinish?.()?.catch(() => {});
+          if (live) noteRecording('Can’t extend. Stops at ' + formatClock(LIMIT_SECONDS));
+          return;
+        }
+        const session = { id: started.id, rate: captureRate, buffer: chunks, bufferSamples: chunks.reduce((total, chunk) => total + chunk.length, 0),
+          flushing: Promise.resolve(), refusedAt: -Infinity, heardAt: performance.now(), limitReached: false };
+        longSession = session;
+        chunks = []; sampleCount = 0;
+        sink = samples => recordLongSample(session, samples);
+        void flushLongBuffer(session);
+        if (!(deviceInput && !latched && deviceSliders.get(deviceInput.id) === 'international')) latched = true;
+        void window.verba.recordingEvent?.('capture-extend', 'long-button');
+        noteRecording('Long record on');
+      }
+      async function stopLongRecording(reason = 'long-button') {
+        if (state !== 'recording' || !longSession || stopping) return;
+        const session = longSession;
+        void window.verba.recordingEvent?.('capture-keep', reason);
+        stopping = true;
+        longSession = null;
+        const processingStartedAt = Date.now();
+        setUI('transcribing', 'Saving recording', 'Finishing audio…');
+        const id = operation;
+        const target = window.verba.captureTarget();
+        try { await proc?.finish(); } catch {}
+        await finishLongBuffer(session);
+        await releaseMic();
+        const finished = await window.verba.longRecordFinish?.().catch(() => null);
+        stopping = false;
+        if (id !== operation) return;
+        if (!finished?.kept) {
+          setUI('success', 'A little too short', 'Start again and say a few words', { explain: true });
+          resetLater(EXPLAIN_DISPLAY_MS);
+          return;
+        }
+        const segments = Array.from({ length: finished.segmentCount }, (_, seq) => ({ seq, status: 'audio-saved', text: '', rawText: '' }));
+        await transcribeLongEntry({ id: finished.id, totalMs: finished.totalMs, segments, processingStartedAt,
+          target: destination === 'history' ? null : target });
+      }
+      async function resampleTo16k(data, rate) {
+        if (rate === speechConfig.resources.sampleRate) return data;
+        const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(data.length * 16000 / rate)), 16000);
+        const buffer = offline.createBuffer(1, data.length, rate);
+        buffer.getChannelData(0).set(data);
+        const source = offline.createBufferSource();
+        source.buffer = buffer; source.connect(offline.destination); source.start(0);
+        return (await offline.startRendering()).getChannelData(0);
+      }
+      async function transcribeLongEntry(job) {
+        if (recovering || !job?.id || !Array.isArray(job.segments) || !job.segments.length) return;
+        const id = ++operation;
+        const processingStartedAt = job.processingStartedAt ?? Date.now();
+        destination = 'history';
+        undeliveredId = null;
+        longTranscribing = job;
+        const total = job.segments.length;
+        const partHint = index => total > 1 ? 'Part ' + (index + 1) + ' of ' + total + ' · Esc stops' : 'Transcribing · Esc stops';
+        longTranscribing.hint = partHint(0);
+        setUI('transcribing', 'Transcribing long recording', longTranscribing.hint);
+        try {
+          await refreshDictation();
+          if (id !== operation) return;
+          if (!await waitForRoom(id, { origin: 'history' })) return;
+          if (id !== operation) return;
+          if (!speechPrepared) {
+            setUI('preparing', 'Preparing speech recognition', 'Preparing · Esc stops');
+            await speech.prepare();
+            if (id !== operation) return;
+          }
+          const limit = speechConfig.resources.sampleRate * speechConfig.resources.maxAudioSeconds;
+          for (let i = 0; i < total; i++) {
+            const seg = job.segments[i];
+            if (seg.status === 'transcribed' || seg.status === 'no-speech') continue;
+            if (id !== operation) return;
+            longTranscribing.hint = partHint(i);
+            setUI('transcribing', 'Transcribing long recording', longTranscribing.hint);
+            const loaded = await window.verba.longRecordReadSegment?.(job.id, seg.seq);
+            if (id !== operation) return;
+            if (!loaded?.samples?.length) throw new Error('Missing saved audio segment');
+            let samples = await resampleTo16k(new Float32Array(loaded.samples), loaded.rate);
+            if (samples.length > limit) samples = samples.subarray(0, limit);
+            if (id !== operation) return;
+            const audible = samples.some(value => Math.abs(value) >= 0.0001);
+            let clean = '', rawText = '';
+            if (audible) {
+              const result = await speech.transcribe(new Float32Array(samples));
+              if (id !== operation) return;
+              rawText = result?.text || '';
+              clean = applyWords(polish(rawText, { language: result?.language || 'auto', languages: dictation.languages, applyCommands: dictation.applyCommands }), dictation.words);
+            }
+            const savedSeg = await window.verba.longRecordSaveSegment?.({ id: job.id, seq: seg.seq, outcome: clean ? 'text' : 'no-speech', text: clean, rawText });
+            if (!savedSeg) throw new Error('Could not save segment transcript');
+            seg.status = clean ? 'transcribed' : 'no-speech';
+            seg.text = clean;
+            seg.rawText = rawText;
+          }
+          if (id !== operation) return;
+          const words = key => job.segments.map(seg => (seg[key] || '').trim()).filter(Boolean);
+          const typing = !!job.target && Date.now() - processingStartedAt <= TYPE_WITHIN_MS && words('text').join(' ').length <= TYPE_MAX_CHARACTERS;
+          const joinedText = words('text').join(typing ? ' ' : '\n\n'), joinedRaw = words('rawText').join(typing ? ' ' : '\n\n');
+          longTranscribing = null;
+          if (!joinedText) {
+            void window.verba.longRecordComplete?.({ id: job.id, outcome: 'no-speech' });
+            setUI('saved', 'No speech found', 'The recording stays in History');
+            resetLater(6000);
+            return;
+          }
+          const timing = { recordingMs: job.totalMs || 0, processingMs: Date.now() - processingStartedAt };
+          if (typing) {
+            setUI('delivering', 'Inserting dictation');
+            const target = await job.target;
+            if (id !== operation) return;
+            const delivery = await window.verba.insert(joinedText, target, timing, joinedRaw || joinedText, job.id);
+            if (id !== operation) return;
+            showDelivery(delivery);
+            return;
+          }
+          setUI('delivering', 'Saving to History');
+          const done = await window.verba.longRecordComplete?.({
+            id: job.id, outcome: 'text', text: joinedText, rawText: joinedRaw || joinedText, timing,
+          }).catch(() => ({ saved: false }));
+          if (id !== operation) return;
+          if (done?.saved) {
+            undeliveredId = done.copyable ? job.id : null;
+            setUI('saved', 'Saved in History', formatClock((job.totalMs || 0) / 1000) + ' · Copy or open History');
+            resetLater(10000);
+          } else {
+            setUI('saved', 'Audio saved in History', 'Retry it there anytime');
+            resetLater(6000);
+          }
+        } catch (error) {
+          if (id !== operation) return;
+          console.error('Long transcription failed', error?.name);
+          longTranscribing = null;
+          speech.dispose();
+          void window.verba.longRecordComplete?.({ id: job.id, outcome: 'failed' });
+          setUI('saved', 'Audio saved in History', 'Retry in History to continue');
+          resetLater(6000);
+        }
+      }
+      window.verba.onTranscribeLongSaved?.(async value => {
+        const free = ['idle', 'success', 'saved'].includes(state) || (state === 'error' && (!captured || captured.origin === 'history'));
+        if (recovering || !free || longSession || longTranscribing || typeof value?.id !== 'string' || !Array.isArray(value?.segments) || !value.segments.length) {
+          void window.verba.longRecordComplete?.({ id: typeof value?.id === 'string' ? value.id : null, outcome: 'busy' });
+          return;
+        }
+        clearTimeout(resetTimer);
+        currentGesture = null; latched = false; target = null; captured = null;
+        await transcribeLongEntry(value);
+      });
+      function toggle(payload) {
+        if (payload?.key === true && ['transcribing', 'preparing'].includes(state)) { pressWhileProcessing(); return; }
+        if (state === "recording") void stopAndTranscribe('menu-toggle');
+        else if (["idle", "success", "error", "saved", "blocked"].includes(state)) { currentGesture = null; deviceInput = null; latched = true; void startRecording(); }
+      }
+      window.verba.onToggle(toggle);
+      const ownsGesture = input => currentGesture === null || !Number.isSafeInteger(input?.gesture) || input.gesture === currentGesture;
+      window.verba.onStart(input => {
+        const device = input?.reason === 'device' && Number.isSafeInteger(input?.device?.id) ? input.device : null;
+        if (['idle','success','error','saved','blocked'].includes(state)) {
+          currentGesture = Number.isSafeInteger(input?.gesture) ? input.gesture : null;
+          deviceInput = device ? { id: device.id, product: deviceProducts.get(device.id) || '' } : null;
+          latched = false; void startRecording(input || {});
+        }
+        else if (device && ['transcribing','preparing'].includes(state)) {
+          if (Number.isSafeInteger(input?.gesture)) currentGesture = input.gesture;
+          if (input?.native === true && Number.isSafeInteger(input?.gesture)) void window.verba.nativeCaptureStop?.(input.gesture, true);
+        }
+        else if (['transcribing','preparing'].includes(state)) pressWhileProcessing(input || {});
+        else if ((latched || longSession) && ['starting','recording'].includes(state) && Number.isSafeInteger(input?.gesture)) {
+          currentGesture = input.gesture; stopRequested('locked-toggle');
+        }
+      });
+      function stopRequested(reason) {
+        if (!['starting','recording'].includes(state)) return;
+        if (state === 'recording') void stopAndTranscribe(reason);
+        else startingStop = reason;
+      }
+      function keepListening(how) {
+        latched = true; handsFree = how === 'tap' ? 'tap' : handsFree; startingStop = null;
+        if (state === 'recording') { showRecording(); countHandsFree(); }
+      }
+      function countHandsFree() {
+        if (!handsFree || handsFreeCounted || state !== 'recording') return;
+        handsFreeCounted = true; reportStep('hands-free');
+      }
+      window.verba.onStop(input => {
+        if (!ownsGesture(input)) { void window.verba.recordingEvent?.('input-ignored','stale-gesture'); return; }
+        const reason = input?.reason === 'locked-toggle' ? 'locked-toggle' : 'key-release';
+        if (latched && reason === 'key-release') { void window.verba.recordingEvent?.('input-ignored','locked-release'); return; }
+        stopRequested(reason);
+      });
+      window.verba.onLock(input => { if (ownsGesture(input)) keepListening(input?.reason === 'tap' ? 'tap' : 'lock-key'); });
+      window.verba.onHotkey(shortcut => { hotkey = shortcut.label; lockKey = shortcut.lock; if (state === 'recording') showRecording(); else setUI(state, titleEl.textContent, state === 'idle' ? idleHint() : subEl.textContent); });
+      window.verba.onCancel(input => {
+        if (input?.reason === 'key-press') { if (ownsGesture(input)) pressWhileProcessing(); return; }
+        if (input?.reason === 'chord') { if (ownsGesture(input)) void cancel('key-chord', ''); return; }
+        if (longSession && !input?.reason) { void stopLongRecording('menu-toggle'); return; }
+        if (ownsGesture(input)) void escape('escape');
+      });
+      window.verba.onTranscribeSaved(async value => {
+        const data = ArrayBuffer.isView(value?.data) ? new Float32Array(value.data) : null;
+        const free = ['idle', 'success', 'saved'].includes(state) || (state === 'error' && (!captured || captured.origin === 'history'));
+        if (recovering || !free || !data?.length || typeof value.id !== 'string') {
+          void window.verba.keptRecording({ id: typeof value?.id === 'string' ? value.id : null, outcome: 'busy' });
+          return;
+        }
+        clearTimeout(resetTimer);
+        currentGesture = null; latched = false; target = null; destination = 'history'; undeliveredId = null;
+        captured = { data, rate: value.rate, processingStartedAt: Date.now(), savedId: value.id, origin: 'history' };
+        processingUI('transcribing', captured);
+        await refreshDictation();
+        await transcribe();
+      });
+      window.verba.onSubscriptionChanged(value => {
+        if (state !== 'blocked') return;
+        if (value.allowed) idle();
+        else setUI('blocked', value.recordingPrompt.title, value.recordingPrompt.detail, { account: value.state === 'account_required' });
+      });
+      window.verba.onRecover(value => { void recover(value).catch(() => {}); });
+      window.verba.onConserveSpeech(({ force, policy }) => {
+        resourcePolicy = policy;
+        if (quietPreparing && !force) return;
+        if (['idle','success','saved','error'].includes(state)) speech.conserve({ force });
+      });
+      let quietPreparing = false;
+      window.verba.onPrepareQuietly?.(async () => {
+        if (!FREE_STATES.includes(state) || recovering || quietPreparing) return;
+        quietPreparing = true;
+        try {
+          try { await checkResources(); } catch { void window.verba.speechState('error'); return; }
+          await refreshDictation();
+          await speech.prepare();
+        } catch { /* the first dictation loads it again */ } finally { quietPreparing = false; }
+      });
+      window.verba.onHealthPing(() => {});
+      window.verba.onPrepare(async () => {
+        if (state !== "idle") return;
+        const id = ++operation;
+        setUI("preparing", "Loading…");
+        try {
+          await checkResources();
+          if (id !== operation) return;
+          await refreshDictation();
+          await speech.prepare();
+          if (id === operation) { setUI("success", "Speech model ready ✓", idleHint()); resetLater(); }
+        } catch {
+          const why = failureLines();
+          if (id === operation) setUI("error", why?.[0] ?? "Model download failed", why?.[1] ?? "Check your connection and try again");
+        }
+      });
+      let pointerId = null;
+      const pointer = (phase, event) => void window.verba.overlayPointer(phase, event?.screenX, event?.screenY);
+      const releasePointer = () => {
+        const id = pointerId;
+        pointerId = null;
+        if (id !== null && pill.hasPointerCapture(id)) pill.releasePointerCapture(id);
+      };
+      pill.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || event.ctrlKey || !event.isPrimary || pointerId !== null || event.target.closest('button:not(#dot)')) return;
+        pointerId = event.pointerId;
+        pill.setPointerCapture(pointerId);
+        pointer('down', event);
+      });
+      pill.addEventListener('pointermove', event => {
+        if (event.pointerId !== pointerId) return;
+        if (!(event.buttons & 1)) { pointer('cancel'); releasePointer(); return; }
+        pointer('move', event);
+      });
+      pill.addEventListener('pointerup', event => {
+        if (event.pointerId !== pointerId) return;
+        pointer(event.button === 0 ? 'up' : 'cancel', event);
+        releasePointer();
+      });
+      for (const name of ['pointercancel', 'lostpointercapture', 'contextmenu']) {
+        pill.addEventListener(name, () => { if (pointerId !== null) { pointer('cancel'); releasePointer(); } });
+      }
+      pill.addEventListener('dragstart', event => event.preventDefault());
+      dot.addEventListener('click', event => { if (event.detail === 0) void window.verba.openApp(); });
+      longRecordButton.addEventListener('click', () => void extendRecording());
+      stopLongButton.addEventListener('click', () => void stopLongRecording('long-button'));
+      cancelButton.addEventListener("click", () => void escape('cancel-button'));
+      retryButton.addEventListener("click", () => { if (state === 'error') void transcribe(); });
+      historyButton.addEventListener('click', () => void window.verba.showHistory());
+      copyButton.addEventListener('click', async () => {
+        const id = undeliveredId;
+        if (state !== 'saved' || !id) return;
+        undeliveredId = null;
+        const copied = await window.verba.copyUndelivered?.(id).catch(() => false);
+        if (copied) { setUI('success', 'Copied ✓', 'Press ' + (WINDOWS ? 'Ctrl+V' : '⌘V') + ' to paste'); resetLater(5000); }
+        else setUI('saved', 'Saved in history', 'Copy it from History');
+      });
+      subscriptionButton.addEventListener('click', () => void window.verba.showSubscription());
+      fixButton.addEventListener('click', () => void window.verba.showMicrophone?.());
+      window.addEventListener("beforeunload", () => { operation++; speech.dispose(); void releaseMic(); void dictationDevices.stop(); });
+      idle();
+      resourcePolicy = await window.verba.healthPolicy();
+      if (resourcePolicy.lastIssue) { setUI('error', 'Dictation interrupted', 'Please record again. Saved history is safe.'); resetLater(8000); }
+      void window.verba.recovered();
+      void window.verba.speechState('idle');
+    </script>
+  </body>
+</html>

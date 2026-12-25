@@ -1,0 +1,54 @@
+# Long record on a real Windows (desktop/tests/windows-long-record.ps1, Dec 24 2026): a dictation extended in the bar past
+# 4 minutes, one ended hard and finished with Retry, and one that reaches the 5-minute limit. Source of truth: desktop/
+# in the Yap company workspace; this repository only receives copies.
+name: long
+on:
+  workflow_dispatch:
+# Test machines are not installs: YAP_APP_STEPS=off keeps the app's setup report (desktop/app-steps.cjs) off the
+# website for every app these steps start; the steps are still written to the install's own step file.
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  long:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the speech library from npm and check it against the app's checksums
+        run: node ci/library.cjs
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: The reader of the numbered text checks itself
+        run: node tests/windows-long-record.cjs --test
+      - name: Install exact build tools from the lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Build the installers
+        run: npx electron-builder --win --config brand-build.win.json --publish never
+      - name: Install, launch and screenshot
+        shell: pwsh
+        run: ./tests/windows-smoke.ps1
+      - name: Dictate into Notepad with the installed app
+        shell: pwsh
+        run: ./tests/windows-dictation.ps1
+      - name: Long record past 4 minutes, a hard end with Retry, and the 5-minute limit
+        shell: pwsh
+        run: ./tests/windows-long-record.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: long-results
+          path: desktop/ci-results
+          if-no-files-found: ignore

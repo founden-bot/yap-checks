@@ -1,0 +1,57 @@
+# How a run of Yap ended and the dictation bar's recoveries, reported as setup steps (desktop/tests/windows-ended.ps1,
+# Dec 20 2026): a crash or End task counts at the next start, a Windows shutdown does not, and a replaced bar is
+# reported while Ctrl+Win keeps typing. Source of truth: desktop/ in the Yap company workspace; this repository only
+# receives copies.
+name: ended
+on:
+  workflow_dispatch:
+# Test machines are not installs: YAP_APP_STEPS=off keeps the app's setup report (desktop/app-steps.cjs) off the
+# website for every app these steps start; the steps are still written to the install's own step file.
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  ended:
+    runs-on: windows-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the speech library from npm and check it against the app's checksums
+        run: node ci/library.cjs
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: How a run ended is read from the health log (crash, quit, update, Windows session end)
+        run: node tests/run-ends.cjs
+      - name: Parakeet speech engine (speech.exe and sherpa-onnx) transcribes English, German, French and Spanish
+        run: node tests/windows-native-speech.cjs
+      - name: Install exact build tools from the lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Build the installers
+        run: npx electron-builder --win --config brand-build.win.json --publish never
+      - name: Install, launch and screenshot
+        shell: pwsh
+        run: ./tests/windows-smoke.ps1
+      - name: Dictate into Notepad with the installed app
+        shell: pwsh
+        run: ./tests/windows-dictation.ps1
+      - name: A crash counts at the next start, a Windows session end does not, a replaced bar is reported and still types
+        shell: pwsh
+        run: ./tests/windows-ended.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: ended-results
+          path: desktop/ci-results
+          if-no-files-found: ignore

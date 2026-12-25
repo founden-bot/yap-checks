@@ -1,0 +1,35 @@
+name: desktops-real
+on:
+  push:
+    branches: [mac-desktops-real]
+permissions:
+  contents: write
+jobs:
+  desktops:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        os: [macos-26]
+        part: [bar-clicked, bar-menu, start-on-full-screen, window-comes-to-you, update-on-full-screen, window-at-home, bar-dragged, hidden-bar, first-start]
+        include:
+          - { os: macos-15, part: start-on-full-screen }
+          - { os: macos-15, part: bar-clicked }
+          - { os: macos-15, part: window-comes-to-you }
+    steps:
+      - uses: actions/checkout@v4
+      - name: The app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash get-app.sh
+      - name: Real full-screen desktops
+        env:
+          ONLY: ${{ matrix.part }}
+        run: bash run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.part }}-${{ matrix.os }}
+          path: out

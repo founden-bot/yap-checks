@@ -1,0 +1,25 @@
+name: The extension in a browser a school locks down
+on: push
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { fail-fast: false, matrix: { case: [firefox-all,firefox-no-microphone] } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: ${{ matrix.case }}
+        env: { CI: "1", YAP_CHROME: google-chrome }
+        run: |
+          C='${{ matrix.case }}'; case "$C" in *-edge) export YAP_EDGE=1 YAP_CHROME=microsoft-edge; C=${C%-edge};; esac
+          case "$C" in firefox-*)
+            sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils >/dev/null; pulseaudio --start --exit-idle-time=-1
+            pactl load-module module-null-sink sink_name=quiet; pactl set-default-sink quiet; pactl set-default-source quiet.monitor
+            YAP_FIREFOX="$(which firefox)" node school-firefox.mjs "${C#firefox-}" comment.wav out; exit $?;; esac
+          if [ "$C" = new-build ]; then mkdir build && unzip -qo yap-voice-typing-chrome.zip -d build && node school.mjs no-model comment.wav out build; else node school.mjs "$C" comment.wav out; fi
+      - run: sleep 2; rm -rf out/profile out/microphone.wav
+        if: always()
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: "school-${{ matrix.case }}", path: out }

@@ -1,0 +1,31 @@
+name: desktops-real2
+on:
+  push:
+    branches: [mac-desktops-real2]
+permissions:
+  contents: write
+jobs:
+  desktops:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        os: [macos-15]
+        part: [window-comes-to-you]
+    steps:
+      - uses: actions/checkout@v4
+      - name: The app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash get-app.sh
+      - name: Real full-screen desktops
+        env:
+          ONLY: ${{ matrix.part }}
+        run: bash run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.part }}-${{ matrix.os }}
+          path: out

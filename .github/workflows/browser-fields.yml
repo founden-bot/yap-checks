@@ -1,0 +1,18 @@
+name: Yap types into browsers on a Mac
+on: push
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ["Google Chrome", "Microsoft Edge", "Brave Browser"]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run
+        run: bash run.sh "${{ matrix.browser }}"
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "fields-${{ matrix.browser }}", path: out }

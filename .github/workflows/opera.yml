@@ -1,0 +1,31 @@
+name: Yap Voice Typing in Opera
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [headed]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Install Opera
+        run: |
+          curl -sSL -A "Mozilla/5.0" -o /tmp/opera.deb "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.63/linux/opera-stable_142.0.6098.63_amd64.deb"
+          echo "opera-stable opera-stable/add-deb-source boolean false" | sudo debconf-set-selections
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq /tmp/opera.deb xvfb gsettings-desktop-schemas dbus-x11 xdotool openbox scrot >/dev/null; which opera; opera --version
+          mkdir -p /tmp/ext-test && cp extension/test/dictation.wav /tmp/ext-test/
+          mkdir -p extension/dist/chrome && unzip -qo extension/dist/yap-voice-typing-chrome.zip -d extension/dist/chrome
+      - name: Run
+        working-directory: extension
+        env: { CI: "1", YAP_CHROME: opera, YAP_XDO: "1" }
+        run: |
+          mkdir -p test/out
+          timeout 420 xvfb-run -a -s "-screen 0 1400x1000x24" bash -c 'openbox & sleep 1; node scripts/test-chrome.mjs --headed'
+      - name: What the pages looked like
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "opera-${{ matrix.mode }}", path: extension/test/out }

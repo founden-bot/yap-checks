@@ -1,0 +1,30 @@
+name: A first short sentence into a browser on a Mac
+on:
+  push:
+    branches: [mac-first-sentence, mac-heavy-page, mac-quick-question]
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: "Google Chrome", os: macos-15, talks: "1000 1700 2400 4000", pages: "big-page textarea", versions: "next" }
+          - { app: "Google Chrome", os: macos-26, talks: "1000 1700 2400 4000", pages: "big-page textarea", versions: "next" }
+          - { app: "Microsoft Edge", os: macos-26, talks: "1000 1700 2400", pages: "big-page textarea", versions: "next" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TALKS: ${{ matrix.talks }}
+      VERSIONS: ${{ matrix.versions }}
+      NEXT: ${{ github.ref_name == 'mac-quick-question' && 'input-next3' || 'input-next' }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run
+        run: bash run.sh "${{ matrix.app }}" ${{ matrix.pages }}
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "first-${{ matrix.app }}-${{ matrix.os }}-${{ strategy.job-index }}", path: out }

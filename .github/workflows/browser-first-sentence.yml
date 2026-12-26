@@ -1,0 +1,28 @@
+name: A first short sentence into a browser on a Mac
+on:
+  push:
+    branches: [mac-first-sentence]
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: "Google Chrome", os: macos-15 }
+          - { app: "Electron", os: macos-15 }
+          - { app: "Google Chrome", os: macos-26 }
+          - { app: "Microsoft Edge", os: macos-26 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run
+        run: bash run.sh "${{ matrix.app }}"
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "first-${{ matrix.app }}-${{ matrix.os }}", path: out }

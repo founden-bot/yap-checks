@@ -1,0 +1,10 @@
+tool,processing,cloud_upload,works_in,pricing,local_custom_vocab
+Yap + yap-mcp,100% on-device (NVIDIA Parakeet TDT 0.6B v3),No,"Claude Code, Cursor, Codex, VS Code, JetBrains, SSH terminals, any app","$6.90/mo, $69/yr ($49 1st yr promo), $99 launch / $129 reg Lifetime, or Team Lifetime Bundles ($267 for 3 / $395 for 5 / $690 for 10 once)","Yes (local Words: code symbols, repo names; never synced)"
+Superwhisper Pro,Local Whisper/Parakeet + optional cloud AI modes,Optional (cloud AI modes),"Mac, Windows, Linux, iPhone, Android","Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",Yes
+VoiceInk,On-device Whisper/Parakeet (optional cloud models & AI enhancement),Optional,"Mac (macOS 15+), iPhone, iPad",$25 (1 Mac) to $49 (3 Macs) once (GPLv3),Yes (local dictionary)
+MacWhisper Pro,On-device Whisper/Parakeet (optional BYOK cloud prompts),Optional,"Mac (macOS 14+), iOS",Free; Pro EUR 59 once (live dictation direct Mac only),Pro prompts
+Wispr Flow Pro,Cloud servers only + screen context on by default,Yes,"Mac, Windows, Linux, iOS, Android",$15/mo ($144/yr billed annually),Cloud dictionary (sign-out deletes local copy)
+Aqua Voice Pro,Cloud servers (Privacy Mode off by default),Yes,"Mac, Windows, iOS, Android",$12/mo ($120/yr billed annually),Cloud dictionary (CLI export)
+Willow Voice Pro,Cloud servers (offline mode option),Yes (default cloud),"Mac, Windows, iPhone",$15/mo ($144/yr billed annually),Yes
+Claude Code /voice,Cloud (Anthropic servers; SSH unsupported),Yes,Claude Code CLI only,Included with Claude.ai plan,Project & git branch hints
+Talon Voice,100% on-device Conformer/Wav2Letter + scripting,No,"Mac, Windows, Linux",Free (Talon+ paid tier),Python scripts

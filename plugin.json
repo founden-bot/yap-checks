@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "yap",
+  "version": "1.1.0",
+  "description": "Speak your prompts and turn recordings into text, recognized on your own computer. No upload, no API key.",
+  "author": { "name": "Yap (O-mega Enterprise Inc.)", "url": "https://yapapp.cc" },
+  "homepage": "https://yapapp.cc/mcp",
+  "repository": "https://github.com/founden-bot/yap-mcp",
+  "license": "MIT",
+  "keywords": ["voice-input", "voice-coding", "speech-to-text", "transcription", "audio", "dictation", "offline", "privacy", "mcp"]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "yap-mcp",
+  "version": "1.1.0",
+  "description": "Private, on-device speech to text for AI assistants: speak your prompts, transcribe audio files and search your Yap dictations from Claude, Cursor, VS Code or any MCP client. No upload, no API key.",
+  "mcpName": "cc.yapapp/yap",
+  "type": "module",
+  "bin": {
+    "yap-mcp": "src/index.js",
+    "yap-transcribe": "src/cli.js",
+    "yap-say": "src/say.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node scripts/sync.mjs && node test/smoke.mjs",
+    "prepack": "node scripts/sync.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "@picovoice/pvrecorder-node": "1.2.9",
+    "audio-decode": "3.12.0",
+    "sherpa-onnx-node": "1.13.8",
+    "zod": "4.6.7"
+  },
+  "keywords": [
+    "audio",
+    "claude",
+    "claude-code",
+    "cli",
+    "command-line",
+    "cursor",
+    "dictation",
+    "local",
+    "mcp",
+    "mcp-server",
+    "microphone",
+    "model-context-protocol",
+    "offline",
+    "on-device",
+    "parakeet",
+    "privacy",
+    "speech-recognition",
+    "speech-to-text",
+    "transcription",
+    "voice",
+    "voice-coding",
+    "voice-input",
+    "whisper-alternative",
+    "yap"
+  ],
+  "homepage": "https://yapapp.cc/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/yap-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/yap-mcp/issues"
+  },
+  "author": "Yap (O-mega Enterprise Inc.) (https://yapapp.cc)",
+  "license": "MIT"
+}

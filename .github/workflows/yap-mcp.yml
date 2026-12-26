@@ -1,0 +1,22 @@
+name: yap-mcp
+on: push
+permissions: { contents: read }
+jobs:
+  smoke:
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, ubuntu-latest, macos-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+      - name: The recorder's own library loads
+        run: node -e "const {PvRecorder}=require('@picovoice/pvrecorder-node');console.log('devices',PvRecorder.getAvailableDevices())"
+      - name: What it says without a microphone or without sound
+        env: { YAP_SOUND: 'on' }
+        run: node src/say.js --assistant
+      - run: node test/smoke.mjs
+      - name: The real microphone path
+        env: { YAP_SOUND: 'on' }
+        run: node src/say.js --assistant --max 5

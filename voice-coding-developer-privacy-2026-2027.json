@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "title": "2026-2027 Voice Coding and Developer Dictation Privacy Benchmark",
+    "updated": "2026-12-26",
+    "license": "CC-BY-4.0",
+    "canonical_url": "https://yapapp.cc/voice-coding",
+    "benchmark_markdown_url": "https://yapapp.cc/resources/local-vs-cloud-dictation-benchmark.md",
+    "team_lifetime_url": "https://yapapp.cc/teams/lifetime",
+    "procurement_url": "https://yapapp.cc/procurement/engineering",
+    "companion_kit_repo": "https://github.com/founden-bot/offline-voice-coding-kit"
+  },
+  "records": [
+    {
+      "tool": "Yap + yap-mcp",
+      "processing": "100% on-device (NVIDIA Parakeet TDT 0.6B v3)",
+      "cloud_upload": "No",
+      "works_in": "Claude Code, Cursor, Codex, VS Code, JetBrains, SSH terminals, any app",
+      "pricing": "$6.90/mo, $69/yr ($49 1st yr promo), $99 launch / $129 reg Lifetime, or Team Lifetime Bundles ($267 for 3 / $395 for 5 / $690 for 10 once)",
+      "local_custom_vocab": "Yes (local Words: code symbols, repo names; never synced)"
+    },
+    {
+      "tool": "Superwhisper Pro",
+      "processing": "Local Whisper/Parakeet + optional cloud AI modes",
+      "cloud_upload": "Optional (cloud AI modes)",
+      "works_in": "Mac, Windows, Linux, iPhone, Android",
+      "pricing": "Free local Whisper; Pro $8.49/mo, $84.99/yr, or $249.99 lifetime",
+      "local_custom_vocab": "Yes"
+    },
+    {
+      "tool": "VoiceInk",
+      "processing": "On-device Whisper/Parakeet (optional cloud models & AI enhancement)",
+      "cloud_upload": "Optional",
+      "works_in": "Mac (macOS 15+), iPhone, iPad",
+      "pricing": "$25 (1 Mac) to $49 (3 Macs) once (GPLv3)",
+      "local_custom_vocab": "Yes (local dictionary)"
+    },
+    {
+      "tool": "MacWhisper Pro",
+      "processing": "On-device Whisper/Parakeet (optional BYOK cloud prompts)",
+      "cloud_upload": "Optional",
+      "works_in": "Mac (macOS 14+), iOS",
+      "pricing": "Free; Pro EUR 59 once (live dictation direct Mac only)",
+      "local_custom_vocab": "Pro prompts"
+    },
+    {
+      "tool": "Wispr Flow Pro",
+      "processing": "Cloud servers only + screen context on by default",
+      "cloud_upload": "Yes",
+      "works_in": "Mac, Windows, Linux, iOS, Android",
+      "pricing": "$15/mo ($144/yr billed annually)",
+      "local_custom_vocab": "Cloud dictionary (sign-out deletes local copy)"
+    },
+    {
+      "tool": "Aqua Voice Pro",
+      "processing": "Cloud servers (Privacy Mode off by default)",
+      "cloud_upload": "Yes",
+      "works_in": "Mac, Windows, iOS, Android",
+      "pricing": "$12/mo ($120/yr billed annually)",
+      "local_custom_vocab": "Cloud dictionary (CLI export)"
+    },
+    {
+      "tool": "Willow Voice Pro",
+      "processing": "Cloud servers (offline mode option)",
+      "cloud_upload": "Yes (default cloud)",
+      "works_in": "Mac, Windows, iPhone",
+      "pricing": "$15/mo ($144/yr billed annually)",
+      "local_custom_vocab": "Yes"
+    },
+    {
+      "tool": "Claude Code /voice",
+      "processing": "Cloud (Anthropic servers; SSH unsupported)",
+      "cloud_upload": "Yes",
+      "works_in": "Claude Code CLI only",
+      "pricing": "Included with Claude.ai plan",
+      "local_custom_vocab": "Project & git branch hints"
+    },
+    {
+      "tool": "Talon Voice",
+      "processing": "100% on-device Conformer/Wav2Letter + scripting",
+      "cloud_upload": "No",
+      "works_in": "Mac, Windows, Linux",
+      "pricing": "Free (Talon+ paid tier)",
+      "local_custom_vocab": "Python scripts"
+    }
+  ]
+}

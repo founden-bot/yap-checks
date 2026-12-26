@@ -1,0 +1,21 @@
+{
+  "name": "yap",
+  "owner": {
+    "name": "Yap (O-mega Enterprise Inc.)",
+    "email": "the address on yapapp.cc"
+  },
+  "plugins": [
+    {
+      "name": "yap",
+      "source": "./",
+      "description": "Speak your prompts and turn recordings into text, recognized on your own computer. No upload, no API key.",
+      "version": "1.1.0",
+      "homepage": "https://yapapp.cc/mcp",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ],
+  "metadata": {
+    "description": "Yap's plugin for Claude Code: speak your prompts with /yap:say, transcribe audio and video files, search your Yap dictations. Recognized on your own computer, no API key."
+  }
+}

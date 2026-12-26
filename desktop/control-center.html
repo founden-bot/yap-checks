@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self'">
+<title>Control center</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="task-progress.css"><link rel="stylesheet" href="control-center.css"><link rel="stylesheet" href="setup-guide.css">
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="icon.svg" width="32" height="32" alt=""><span id="brand-name"></span></div>
+  <nav aria-label="App sections">
+    <button data-section="home" class="selected"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 8-6 8 6v10H4ZM9 20v-7h6v7"/></svg>Overview</button>
+    <button data-section="activation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Account</button>
+    <button data-section="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4M8 9h8M8 13h6"/></svg>History</button>
+    <button data-section="words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9 5l5 14M6 14h6M15 19h5M17.5 9v10"/></svg>Words</button>
+    <button data-section="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M12 4v16M19 4v16M2 9h6M9 15h6M16 8h6"/></svg>Settings</button>
+  </nav>
+  <div class="sidebar-bottom"><span class="privacy-dot"></span> On your Mac<span id="version"></span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar"><span id="section-label">Overview</span><span class="live-status" id="live-status">Getting ready</span></header>
+  <main>
+    <div id="update-banner" class="update-banner" hidden role="status"><div><strong id="update-banner-title">Update ready</strong><p id="update-banner-description"></p></div><button id="update-banner-action">Restart now</button></div>
+    <section id="home" class="section">
+      <h1 id="overview-heading">Dictation</h1><p id="overview-intro" class="intro">Speak into the app you’re using.</p><div id="access-gate" class="access-gate" hidden><div id="access-gate-plan" class="gate-card" role="region" aria-labelledby="access-gate-title"><img src="icon.svg" width="44" height="44" alt="" class="gate-mark"><h2 id="access-gate-title"></h2><p id="access-gate-body" class="gate-body"></p><p id="access-gate-recap" class="gate-recap" hidden></p><button id="access-gate-action" class="primary-action gate-action"></button><button id="access-gate-secondary" class="text-button gate-secondary" hidden></button><div id="access-gate-progress" hidden></div><p id="access-gate-notice" class="gate-notice" role="status"></p><div id="access-gate-store-slot"></div></div></div>
+      <p id="access-line" class="access-line" hidden data-tone="info"><strong id="access-line-title"></strong><span id="access-line-body"></span><button id="access-line-action" class="text-button" hidden></button></p>
+      <section class="setup-guide" aria-labelledby="setup-title">
+        <div class="setup-guide-header"><h2 id="setup-title">Setup</h2><p id="setup-progress" class="setup-count" role="status">Checking this Mac…</p><button id="setup-toggle" class="text-button" aria-expanded="true" aria-controls="setup-body" hidden>Show steps</button></div>
+        <progress id="setup-completion" class="setup-completion" max="4" value="0" aria-label="Setup steps done"></progress>
+        <p id="setup-install-state" class="setup-install-state" hidden></p>
+        <div id="setup-recovery" class="practice-success" hidden>
+          <strong id="setup-recovery-title"></strong>
+          <p id="setup-recovery-status" class="quiet" role="status"></p>
+          <q id="setup-recovery-text" hidden></q>
+          <div class="actions"><button id="setup-retry" type="button">Retry recording</button></div>
+        </div>
+        <div id="setup-body"><ol id="setup-steps" class="setup-steps" aria-label="Setup steps"></ol></div>
+        <div id="setup-parking" hidden>
+          <div id="setup-detail" class="setup-detail"><div id="practice-success" class="practice-success" role="status" hidden></div><h3 id="setup-guide-title" hidden></h3><p id="setup-purpose" class="setup-purpose"></p>
+            <div id="setup-speech-wrap" hidden><div id="setup-speech-progress" hidden></div></div>
+            <div class="actions"><button id="setup-action">Continue setup</button><button id="setup-recheck">Check again</button></div><p id="setup-confirmation" role="status"></p><div id="setup-globe" hidden></div>
+            <p id="setup-path" class="setup-path"></p>
+            <ol id="setup-instructions" class="setup-instructions"></ol><div id="setup-practice" class="setup-practice" hidden><p id="practice-cue" class="practice-cue" aria-live="assertive" hidden></p><div id="practice-words" class="practice-words" role="status" aria-live="polite" data-empty="true">Your words appear here</div><p id="practice-state" class="practice-state" role="status"></p><button id="practice-settings" data-goto="settings" hidden>Change your keys in Settings</button></div><p id="setup-help" class="setup-help"></p>
+            <details id="setup-more" class="setup-more" hidden><summary>Not working?</summary><p id="setup-more-text"></p></details>
+          </div>
+        </div>
+        <p id="setup-feedback" class="quiet" role="status"></p><button id="setup-test" data-goto="settings" hidden>Test your recording shortcut</button>
+      </section>
+      <section class="dictation-impact" aria-label="Your dictation totals">
+        <div class="impact-heading"><h2>A little less typing.</h2><span>Saved history · this Mac</span></div>
+        <dl class="impact-stats">
+          <div><dt>Words dictated</dt><dd id="stats-words">0</dd></div>
+          <div><dt>Est. time saved</dt><dd id="stats-time">0 min</dd></div>
+          <div><dt>Dictations</dt><dd id="stats-dictations">0</dd></div>
+        </dl>
+        <p id="stats-week" class="stats-week" hidden></p>
+        <p id="stats-note" class="quiet">Your totals stay on this Mac.</p>
+      </section>
+      <p id="rating-line" class="rating-line" hidden role="status"><span>Is Yap helping you? A rating on the Microsoft Store is how other people find it.</span><button id="rating-yes" class="text-button">Rate Yap</button><button id="rating-later" class="text-button">Not now</button></p>
+      <div class="shortcut-card"><div><h2>Hold to record</h2><p id="overview-shortcut-detail">Hold it while you talk and let go. Press the lock key while holding it to keep talking hands-free, then press it again to finish. Esc keeps it in History instead, Esc twice discards.</p></div><button id="shortcut-overview" class="key-row" aria-label="Change keyboard shortcut"><span id="overview-keys"></span><span class="change-label">Change</span></button></div>
+      <div id="shortcut-overview-warning" class="shortcut-warning" hidden><strong>Check your keyboard shortcut</strong><p id="shortcut-overview-detail"></p><button data-goto="settings">Fix or test shortcut</button></div>
+      <div class="section-heading"><h2>Dictation history</h2><button class="text-button" data-goto="history">Open history <span aria-hidden="true">↗</span></button></div>
+      <p id="overview-history-note" class="quiet">Saved only on this Mac. Your clipboard stays untouched.</p>
+    </section>
+    <section id="activation" class="section" hidden aria-labelledby="activation-heading">
+      <h1 id="activation-heading">Account</h1>
+      <p class="intro" id="activation-intro">Manage your plan and billing.</p>
+      <div id="activation-signup-slot"><div id="account-signup" class="signup-card" hidden>
+        <img src="icon.svg" width="44" height="44" alt="" class="signup-mark">
+        <h2 id="signup-title">Create your free account</h2>
+        <p id="signup-lede" class="signup-lede">3 days free. No card. Your voice never leaves this Mac.</p>
+        <p id="signup-recap" class="gate-recap" hidden></p>
+        <form id="signup-email-form" class="signup-form" novalidate>
+          <label for="signup-email">Email</label>
+          <input id="signup-email" type="email" autocomplete="email" spellcheck="false" placeholder="you@example.com" required>
+          <button id="signup-send" class="primary-action" type="submit">Email me a code</button>
+          <div id="signup-offer" hidden>
+            <button type="submit" class="text-button" id="signup-pro" aria-describedby="signup-terms-pro"></button>
+            <p class="signup-sent" id="signup-terms-pro"></p>
+          </div>
+        </form>
+        <form id="signup-code-form" class="signup-form" novalidate hidden>
+          <p id="signup-sent" class="signup-sent" role="status"></p>
+          <label for="signup-code">Code</label>
+          <input id="signup-code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" spellcheck="false">
+          <button id="signup-verify" class="primary-action" type="submit">Continue</button>
+          <button type="button" id="signup-skip-pro" class="text-button" hidden>Sign in without checkout</button>
+          <div class="signup-links"><button type="button" id="signup-other" class="text-button">Use another email</button><button type="button" id="signup-resend" class="text-button">Send a new code</button></div>
+        </form>
+        <p id="signup-notice" class="signup-notice" role="alert"></p>
+        <div id="signup-store-slot"></div>
+        <ul class="signup-points"><li>Already have an account or a plan? Use the same email.</li><li>We only email you about your account and your plan.</li></ul>
+        <p class="quiet signup-legal">By continuing you accept the <button type="button" id="signup-terms" class="text-button">Terms</button> and the <button type="button" id="signup-privacy" class="text-button">Privacy Policy</button>.</p>
+      </div></div>
+      <div class="activation-card" id="subscription" tabindex="-1">
+        <div class="account-plan-heading"><h2 id="subscription-summary"></h2><span id="subscription-status" class="badge" role="status" hidden></span></div>
+        <p id="subscription-email" class="quiet" hidden></p>
+        <p id="activation-next"></p>
+        <p id="subscription-details" class="quiet"></p>
+        <div id="activation-browser-steps"><ol class="activation-steps"><li><strong>Sign in or create your account</strong><span>Use the email you want for your subscription.</span></li><li><strong>Start your trial or choose a plan</strong><span>Already subscribed? We skip checkout.</span></li><li><strong>Connect this Mac</strong><span>Confirm the matching code. We’ll bring you back here.</span></li></ol></div>
+        <p id="activation-code" hidden></p>
+        <div class="actions activation-actions"><button id="subscription-activate" class="primary-action">Get started</button><button id="subscription-existing">I already have a subscription</button><button id="subscription-manage">Manage billing ↗</button><button id="subscription-refresh">Refresh status</button></div>
+        <div id="account-progress" hidden></div><p id="subscription-notice" class="quiet" role="status" aria-live="polite"></p>
+        <p id="activation-browser-note" class="quiet">Opens your browser for secure account and billing setup. Dictation stays in the Mac app.</p><p id="store-legal" class="quiet" hidden><button id="store-terms" class="text-button">Terms of Use</button> · <button id="store-privacy" class="text-button">Privacy Policy</button></p>
+      </div>
+      <div id="activation-store-slot"><section id="store-offer" class="store-offer" aria-labelledby="store-offer-title" hidden>
+        <h3 id="store-offer-title"></h3>
+        <div id="store-offer-plans" class="store-offer-plans"></div>
+        <p id="store-offer-terms" class="store-offer-terms"></p>
+        <p id="store-offer-notice" class="signup-notice" role="alert"></p>
+        <button type="button" id="store-offer-check" class="text-button">Already bought it?</button>
+      </section></div>
+      <div class="actions activation-management"><button id="subscription-cancel" hidden>Start over</button><button id="subscription-forget" hidden>Sign out on this Mac</button><button id="subscription-delete" hidden>Delete account</button></div>
+      <p id="account-footnote" class="quiet">Speech and saved history stay on this Mac. Signing out does not cancel billing.</p>
+    </section>
+    <section id="history" class="section" hidden>
+      <h1>Dictation history<span id="history-count" class="count"></span></h1><p class="intro">Your words, all here. Saved only on this Mac.</p>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search your dictations" aria-label="Search your dictations" autocomplete="off"></label>
+      <div id="history-progress" hidden></div><p id="notice" role="status"></p><button id="history-retry" hidden>Retry loading history</button><div id="entries" aria-label="Saved dictations"></div><button id="more" hidden>Load more</button>
+    </section>
+    <section id="words" class="section" hidden aria-labelledby="words-heading">
+      <h1 id="words-heading">Your words<span id="words-count" class="count"></span></h1><p class="intro">Names, companies and terms, written your way in every dictation.</p>
+      <form id="words-form" class="settings-card words-add" novalidate>
+        <div class="words-fields">
+          <label for="words-word">Write</label><input id="words-word" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Krstić" aria-describedby="words-help">
+          <label for="words-heard">When Yap writes <span class="optional">optional</span></label><input id="words-heard" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Kirstitsch" aria-describedby="words-help">
+          <button id="words-add" class="primary-action" type="submit">Add</button>
+        </div>
+        <p id="words-help" class="quiet">Accents, capitals and spacing are fixed by themselves. If Yap writes a word some other way, put that in the second field, or use Fix a word in History.</p>
+      </form>
+      <section id="words-proposals" class="words-proposals" hidden aria-labelledby="words-proposals-heading"><h2 id="words-proposals-heading">Found in your History</h2><ul id="words-proposal-list"></ul></section>
+      <p id="words-notice" class="quiet" role="status"></p>
+      <ul id="words-list" class="words-list" aria-label="Your words"></ul>
+      <p id="words-empty" class="quiet words-empty" hidden>No words yet. Add a name, a company or a term, and your next dictation writes it your way.</p>
+      <p class="quiet">Your words stay on this Mac.</p>
+    </section>
+    <section id="settings" class="section" hidden>
+      <h1>Settings</h1><p class="intro">Make dictation work your way. <button class="text-button" data-goto="home">Permissions & setup guide</button></p>
+      <div class="settings-card"><div class="setting-row"><div><h2 id="startup-label">Launch at login</h2><p class="quiet">Ready to dictate after you restart your Mac. The main window stays closed.</p></div><button id="startup-toggle" role="switch" aria-checked="false" aria-labelledby="startup-label" aria-describedby="startup-feedback">Off</button></div><p id="startup-feedback" class="quiet" role="status"></p></div>
+      <div class="settings-card"><h2>Account</h2><p class="quiet" id="settings-account-help">View your plan and manage billing.</p><button data-goto="activation">Open account</button></div>
+      <div class="settings-card" id="reminders-card"><div class="setting-row"><div><h2 id="reminders-label">Reminders</h2><p class="quiet" id="reminders-help">A notification before your free days end, when a payment needs attention, at milestones and with your weekly recap. Nothing about what you dictate leaves this Mac.</p></div><button id="reminders-toggle" role="switch" aria-checked="true" aria-labelledby="reminders-label" aria-describedby="reminders-help">On</button></div></div>
+      <div class="settings-card" id="languages-card"><div class="setting-row"><div><h2 id="languages-label">Dictation languages</h2><p class="quiet" id="languages-summary" role="status">Automatic.</p></div><button id="languages-automatic" hidden>Use automatic</button></div><div id="languages-list" class="language-list" role="group" aria-labelledby="languages-label" aria-describedby="languages-help"></div><p class="quiet" id="languages-help">Choose the languages you dictate in. With none chosen, each recording's language is worked out automatically. Applies to your next recording.</p></div>
+      <div class="settings-card"><div class="setting-row"><div><h2 id="punctuation-label">Spoken punctuation</h2><p class="quiet" id="punctuation-help">Turn on to say punctuation by name in the language you dictate, such as “comma” and “new paragraph” in English or “čárka” and “nový odstavec” in Czech. Off keeps those names as words. Applies to your next recording.</p></div><button id="punctuation-toggle" role="switch" aria-checked="false" aria-labelledby="punctuation-label" aria-describedby="punctuation-help">Off</button></div></div>
+      <div class="settings-card" id="speechmike-card" hidden><h2 id="speechmike-label">Philips SpeechMike</h2><p class="quiet" id="speechmike-summary" role="status"></p><div class="actions" role="group" aria-labelledby="speechmike-record-label"><span id="speechmike-record-label" class="visually-hidden">Record button</span><button id="speechmike-toggle" class="option-chip" aria-pressed="true">Press Record to start and stop</button><button id="speechmike-hold" class="option-chip" aria-pressed="false">Hold Record while speaking</button></div><p class="quiet" id="speechmike-help">Stop and EOL also finish a dictation. It records through the SpeechMike’s own microphone and its record light shows red while Yap listens.</p><div id="speechmike-keys" class="shortcut-warning" hidden role="alert"><strong>Its buttons type keys for other software</strong><p id="speechmike-keys-detail"></p><button id="speechmike-event-mode">Use its buttons with Yap</button></div></div>
+      <div class="settings-card"><div class="setting-row"><div><h2>Hold to record</h2><p id="shortcut-record-detail" class="quiet">Release to transcribe and insert. While the words are still being written, press it twice to cancel them.</p></div><button id="shortcut-record" aria-describedby="shortcut-feedback shortcut-help" aria-pressed="false">Change key</button></div><div class="setting-row lock-row"><div><h2>Lock recording</h2><p class="quiet">Press while holding your recording key.</p></div><button id="lock-record" aria-describedby="shortcut-feedback" aria-pressed="false">Change lock key</button></div><div class="shortcut-footer"><button id="shortcut-reset" class="text-button">Reset keys</button><button id="shortcut-cancel" class="text-button" hidden>Cancel</button></div><p id="shortcut-feedback" class="quiet" role="status">When locked, tap your recording key again to finish.</p>
+        <p id="shortcut-help" class="quiet">Use Fn, modifiers held together such as Control + Option, or a modifier with a key such as Control + Option + K. A key on its own, such as an F-key, can't be used. Keep this window active while choosing keys.</p>
+        <div id="shortcut-warning" class="shortcut-warning" hidden role="alert"><strong>Keyboard shortcut needs attention</strong><p id="shortcut-warning-detail"></p><button id="shortcut-permission" hidden>Open Accessibility settings</button></div>
+        <div class="shortcut-check"><h2>Make sure your key reaches the app</h2><p id="shortcut-check-detail" class="quiet">Another dictation app, including Aqua Voice, or a macOS Fn/Globe action may capture the same key. A working listener alone does not prove that your shortcut reaches us.</p><div class="actions"><button id="shortcut-test" aria-pressed="false">Test current shortcut</button><button id="shortcut-alternative">Use Control + Option + K</button></div><div id="shortcut-progress" hidden></div><p id="shortcut-test-feedback" class="quiet" role="status">The test listens for your shortcut for 10 seconds. It does not record audio.</p></div>
+      </div>
+      <div class="settings-card"><div><h2>Floating microphone</h2><p id="visibility-summary">Idle microphone visible near the bottom of your screen.</p></div><div class="actions"><button id="show-microphone" hidden>Show idle microphone</button><button id="hide-microphone">Hide when idle…</button></div><p class="quiet">The microphone always appears while recording. When hidden, it disappears again shortly after Done. Your shortcut stays active.</p></div>
+      
+      <div class="settings-card" id="software-updates"><h2>Software updates</h2><p id="update-installed" class="quiet"></p><p id="update-summary" role="status">Checking update status…</p><div id="update-progress" hidden></div><p id="update-checked" class="quiet"></p><div class="actions"><button id="update-check">Check for updates</button><button id="update-restart" hidden>Restart now</button><button id="update-install" hidden>Install in Applications</button><button id="update-diagnostics" hidden>Copy error details</button></div><p id="update-error" class="quiet" hidden></p><p id="update-notes" class="quiet"></p><p class="quiet">Updates download and install by themselves. A downloaded update installs the next time you step away from this Mac, never during a dictation or setup, and Yap opens again as it was. Restart now installs it at once, after checking for the newest release and waiting for your current dictation to finish. Dictation history, settings and downloaded languages stay on your Mac.</p></div>
+      <div class="settings-card"><h2>Private by design</h2><p class="quiet">Speech is processed on your Mac. Audio isn’t saved. History stays here until you delete it. Text only goes to your clipboard when you choose Copy.</p></div>
+      <div class="settings-card" id="sister-apps-card" hidden><h2 id="sister-apps-heading">From the maker of Yap</h2><div id="sister-apps-list"></div></div>
+    </section>
+    <p id="app-notice" role="status"></p>
+  </main>
+</div>
+<div id="action-feedback" class="action-feedback" hidden><p id="action-message" role="status" aria-live="polite" aria-atomic="true"></p><button id="feedback-dismiss" aria-label="Dismiss notification">✕</button></div>
+<p id="announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<dialog id="confirm-action" aria-labelledby="confirm-heading" aria-describedby="confirm-detail"><form method="dialog"><h2 id="confirm-heading"></h2><p id="confirm-detail"></p><div class="actions"><button value="cancel" autofocus>Cancel</button><button id="confirm-submit" value="confirm">Confirm</button></div></form></dialog>
+<script src="task-progress-model.js"></script><script src="task-progress.js"></script><script src="setup-guide.js"></script><script src="control-center.js"></script>
+</body>
+</html>

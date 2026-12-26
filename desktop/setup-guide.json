@@ -1,0 +1,325 @@
+[
+  {
+    "id": "microphone",
+    "title": "Microphone",
+    "purpose": "{{company}} hears you only while you dictate. Your speech is turned into text on this Mac.",
+    "path": "System Settings → Privacy & Security → Microphone",
+    "action": "Continue",
+    "steps": [
+      "Click Continue.",
+      {
+        "text": "macOS asks whether {{company}} may use the microphone.",
+        "picture": "mac-microphone-ask.png",
+        "alt": "The macOS question: “Yap” would like to access the Microphone, with the buttons Don’t Allow and Allow."
+      },
+      "Your answer shows here at once."
+    ],
+    "help": "No question from macOS? It asked before: click Open Microphone settings, which appears here, and turn on the switch next to {{company}}.",
+    "row": "{{company}}",
+    "switch": "Microphone access",
+    "failures": {
+      "note": "Why {{company}} cannot use the microphone, in plain words, by the cause the app found when a press could not open it, or when it tried the microphone itself (desktop/microphone-access.cjs CAUSES; reported as microphone_failed_* and microphone_denied_*, apps/shared/lib/app-steps.ts). `text` leads setup's microphone step; `bar` (title, line) is what the dictation bar says after such a press; `settings` names the system page the step's button opens (`sound`, or `microphone` for the privacy switches; without it there is nothing to change in settings and the step offers Check again alone); `path` and `steps` replace the step's own where the way forward is not the privacy switches.",
+      "missing": {
+        "text": "This Mac has no microphone for {{company}} to listen to: none is connected, or none is chosen as its input.",
+        "bar": [
+          "No microphone found",
+          "Connect a microphone or headset, then try again"
+        ],
+        "settings": "sound",
+        "path": "System Settings → Sound → Input",
+        "steps": [
+          "Connect a microphone, a headset or AirPods. A Mac mini, a Mac Studio and a Mac Pro have no microphone of their own.",
+          {
+            "text": "Click Open Sound settings. It opens at Input: click your microphone in the list.",
+            "picture": "mac-sound-input.png",
+            "alt": "System Settings, Sound, with Input chosen under Output & Input and the microphone listed below it."
+          },
+          "Come back to {{company}}. We try the microphone again by itself."
+        ]
+      },
+      "refused": {
+        "text": "macOS did not let {{company}} open the microphone. Its switch below decides that.",
+        "bar": [
+          "Microphone is blocked",
+          "macOS is not letting {{company}} use it"
+        ],
+        "settings": "microphone"
+      },
+      "silent": {
+        "text": "{{company}} opened your microphone and heard nothing at all. Check under Sound, Input that the right microphone is chosen and its input level is not at zero.",
+        "bar": [
+          "Microphone gives no sound",
+          "Check its input level in Sound settings"
+        ],
+        "settings": "sound",
+        "path": "System Settings → Sound → Input",
+        "steps": [
+          {
+            "text": "Click Open Sound settings. It opens at Input: click your microphone in the list.",
+            "picture": "mac-sound-input.png",
+            "alt": "System Settings, Sound, with Input chosen under Output & Input and the microphone listed below it."
+          },
+          "Speak, and watch Input level move. If it stays flat, raise Input volume.",
+          "Come back to {{company}}. We try the microphone again by itself."
+        ]
+      },
+      "busy": {
+        "text": "Another app is holding your microphone, so macOS would not give it to {{company}}.",
+        "bar": [
+          "Microphone is in use",
+          "Close the app using it, then try again"
+        ],
+        "settings": "sound",
+        "path": "System Settings → Sound → Input",
+        "steps": [
+          "Close the app that is using the microphone: a call, a recorder, another dictation app.",
+          {
+            "text": "Or click Open Sound settings. It opens at Input: click another microphone in the list.",
+            "picture": "mac-sound-input.png",
+            "alt": "System Settings, Sound, with Input chosen under Output & Input and the microphone listed below it."
+          },
+          "Come back to {{company}}. We try the microphone again by itself."
+        ]
+      },
+      "unreadable": {
+        "text": "macOS found a microphone but could not start it for {{company}}. That happens when it was just unplugged, or when a wireless headset dropped its connection.",
+        "bar": [
+          "Microphone did not start",
+          "Check it in Sound settings"
+        ],
+        "settings": "sound",
+        "path": "System Settings → Sound → Input",
+        "steps": [
+          {
+            "text": "Click Open Sound settings. It opens at Input: click a microphone that is connected, speak, and watch Input level move.",
+            "picture": "mac-sound-input.png",
+            "alt": "System Settings, Sound, with Input chosen under Output & Input and the microphone listed below it."
+          },
+          "If nothing moves, connect it again, or click this Mac’s own microphone.",
+          "Come back to {{company}}. We try the microphone again by itself."
+        ]
+      },
+      "audio": {
+        "text": "The microphone opened, but {{company}} could not start listening to it. Quit {{company}} and open it again. If it happens again, restart this Mac.",
+        "bar": [
+          "Could not start listening",
+          "Restart {{company}}, then try again"
+        ]
+      },
+      "other": {
+        "text": "{{company}} could not open the microphone this time. Choose Check again. If it keeps happening, quit {{company}} and open it again.",
+        "bar": [
+          "Microphone unavailable",
+          "Try again, or restart {{company}}"
+        ]
+      }
+    },
+    "denied": {
+      "steps": [
+        "Click Open Microphone settings. System Settings opens at Privacy & Security, Microphone.",
+        {
+          "text": "Turn on the switch next to {{company}}.",
+          "picture": "mac-microphone-settings.png",
+          "alt": "System Settings, Privacy & Security, Microphone, with the switch next to Yap turned on."
+        },
+        "Come back to {{company}}. The check appears here by itself."
+      ],
+      "help": "{{company}} not in the list? Quit {{company}}, open it again and click Continue here, so macOS adds it. Switch greyed out? Your organization manages this Mac: ask its administrator."
+    }
+  },
+  {
+    "id": "accessibility",
+    "title": "Keyboard & text insertion",
+    "purpose": "Lets {{company}} hear your dictation key and type your words where your cursor is.",
+    "path": "System Settings → Privacy & Security → Accessibility",
+    "steps": [
+      "Click Open Accessibility settings.",
+      "If macOS shows “{{company}} would like to control this computer”, click Open System Settings.",
+      {
+        "text": "Turn on the switch next to {{company}}. The list is in alphabetical order, so {{company}} is near the bottom: scroll down if you don’t see it.",
+        "picture": "mac-accessibility-settings.png",
+        "alt": "System Settings, Privacy & Security, Accessibility, with the switch next to Yap turned on at the bottom of the list."
+      },
+      "Confirm with Touch ID or your Mac password.",
+      "Come back to {{company}}. The check appears here by itself."
+    ],
+    "help": "{{company}} not in the list? Click + under the list, choose Applications, select {{company}} and click Open. Switch already on, but no check here? Turn it off and on again.",
+    "row": "{{company}}",
+    "switch": "Accessibility access"
+  },
+  {
+    "id": "speech",
+    "title": "Speech model",
+    "purpose": "{{company}} downloads its speech model once ({{modelSize}}). After that, your speech is turned into text on this Mac, even offline.",
+    "steps": [
+      "This happens by itself. Keep your internet connection on until this step says Ready."
+    ],
+    "help": "{{company}} works out the language of each dictation. To keep to one language, or a few, choose them in Settings, Dictation languages.",
+    "row": "On-device speech model",
+    "switch": "Ready",
+    "failures": {
+      "note": "Why the speech model is not ready, in plain words, by the cause the app reports (apps/shared/lib/app-steps.ts speech_failed_*): `text` in setup's speech step, `bar` (title, line) in the dictation bar. Shown until the model is ready; the app tries again by itself meanwhile (desktop/speech-setup.cjs).",
+      "network": {
+        "text": "The speech model could not finish downloading: the internet connection dropped or stalled. {{company}} picks up where it stopped and keeps trying by itself while it is open.",
+        "bar": [
+          "Model download interrupted",
+          "Check your internet. Trying again soon"
+        ]
+      },
+      "server": {
+        "text": "The download server did not send the speech model. {{company}} tries again in a few minutes by itself.",
+        "bar": [
+          "Model download refused",
+          "Trying again in a few minutes"
+        ]
+      },
+      "storage": {
+        "text": "This {{device}} does not have enough free space for the speech model ({{modelSize}}). Free some space, then choose Prepare speech model.",
+        "bar": [
+          "Not enough free space",
+          "Free some space, then try again"
+        ]
+      },
+      "load": {
+        "text": "The speech model is on this {{device}} but did not start. It needs about 2 GB of free memory: close a few apps, then choose Prepare speech model. {{company}} also tries again by itself.",
+        "bar": [
+          "Speech model did not start",
+          "Close a few apps, then try again"
+        ]
+      },
+      "crashed": {
+        "text": "The speech engine of {{company}} stopped while it loaded the model. {{company}} tries again by itself. If it keeps stopping, restart this {{device}}.",
+        "bar": [
+          "Speech engine stopped",
+          "Trying again. Restart if it repeats"
+        ]
+      },
+      "stopped": {
+        "text": "Another program closed the speech engine of {{company}} while it loaded the model, often an antivirus. {{company}} tries again by itself. If it happens again, allow {{company}} in your antivirus.",
+        "bar": [
+          "Speech engine was closed",
+          "Allow {{company}} in your antivirus"
+        ]
+      },
+      "missing": {
+        "text": "The speech engine of {{company}} could not start on this {{device}}: it is missing or was blocked, often by an antivirus. Allow {{company}} in your antivirus, or install {{company}} again.",
+        "bar": [
+          "Speech engine blocked",
+          "Allow {{company}} in your antivirus"
+        ]
+      },
+      "unknown": {
+        "text": "The speech model could not be prepared this time. {{company}} tries again by itself, or choose Prepare speech model.",
+        "bar": [
+          "Speech model not ready",
+          "Trying again soon"
+        ]
+      }
+    }
+  },
+  {
+    "id": "practice",
+    "title": "Your first sentence",
+    "purpose": "Say something and watch {{company}} write it, right here.",
+    "steps": [
+      "Press and hold {{shortcut}}",
+      "Say a sentence, like “Let’s meet tomorrow at ten.”",
+      "Let go. Your words appear below."
+    ],
+    "help": "That is all it takes in any app: click where you type, hold {{shortcut}}, talk, let go.",
+    "waiting": "Your first sentence comes right after the speech model is ready.",
+    "row": "",
+    "switch": "",
+    "lessons": [
+      {
+        "id": "hold",
+        "title": "Your first sentence",
+        "purpose": "Two quick tries and you know all of {{company}}. First: hold the key, talk, let go.",
+        "steps": [
+          "Press and hold {{shortcut}}",
+          "Say something, like “Let’s meet tomorrow at ten.”",
+          "Let go of {{shortcut}}"
+        ],
+        "cues": {
+          "idle": "Hold {{shortcut}}",
+          "recording": "Now say something, then let go",
+          "writing": "Writing your words…"
+        },
+        "done": "Great job. You dictated this:"
+      },
+      {
+        "id": "handsFree",
+        "title": "Next: longer texts, hands-free",
+        "purpose": "For an email or a long message, you don’t have to hold the key the whole time.",
+        "steps": [
+          "Hold {{shortcut}} and press {{lock}}",
+          "Let go of both and talk, as long as you like",
+          "Press {{shortcut}} once when you’re done"
+        ],
+        "cues": {
+          "idle": "Hold {{shortcut}} and press {{lock}}",
+          "holding": "Now press {{lock}} too, then let go of both",
+          "recording": "Talk as long as you like. Press {{shortcut}} when you’re done",
+          "writing": "Writing your words…"
+        },
+        "held": "That was a hold. For hands-free, hold {{shortcut}}, press {{lock}}, then let go of both.",
+        "done": "That worked too:"
+      }
+    ],
+    "anywhere": "This works in every text field on your {{device}}: Slack, an email, a browser tab, a note. Click where you’d type, hold {{shortcut}}, talk, let go.",
+    "finished": {
+      "title": "That’s all there is",
+      "purpose": "Hold {{shortcut}} for a quick sentence, or {{shortcut}} + {{lock}} to keep talking hands-free. Anywhere you can type.",
+      "settings": "Change your keys in Settings"
+    },
+    "backup": {
+      "idle": "Tap {{shortcut}}, speak, tap it again",
+      "recording": "Speak, then tap {{shortcut}} again",
+      "writing": "Writing your words…"
+    },
+    "appStore": {
+      "lessons": {
+        "handsFree": {
+          "steps": [
+            "Tap {{shortcut}} once, quickly",
+            "Talk, as long as you like",
+            "Tap {{shortcut}} again when you’re done"
+          ],
+          "cues": {
+            "idle": "Tap {{shortcut}} once",
+            "holding": "Let go, then talk",
+            "recording": "Talk as long as you like. Tap {{shortcut}} again when you’re done",
+            "writing": "Writing your words…"
+          },
+          "held": "That was a hold. For hands-free, tap {{shortcut}} once quickly, then talk."
+        }
+      },
+      "anywhere": "This works with every app on your Mac: dictate, then press ⌘V where you’d type. Slack, an email, a browser tab, a note.",
+      "finished": {
+        "title": "That’s all there is",
+        "purpose": "Hold {{shortcut}} for a quick sentence, or tap it once to keep talking hands-free. Then paste with ⌘V anywhere you can type.",
+        "settings": "Change your keys in Settings"
+      }
+    },
+    "globe": {
+      "text": "In Keyboard settings, set “Press 🌐 key to” to Do Nothing, so Fn only dictates.",
+      "picture": "mac-keyboard-globe.png",
+      "alt": "System Settings, Keyboard, with Press 🌐 key to set to Do Nothing."
+    }
+  },
+  {
+    "id": "notifications",
+    "title": "Update notifications",
+    "purpose": "Optional. Receive an alert when a new version is ready to install. Dictation works with notifications off.",
+    "path": "System Settings → Notifications → {{company}}",
+    "action": "Continue",
+    "steps": [
+      "Click Continue. macOS then asks whether {{company}} may send notifications.",
+      "Asked before? Click Open Notifications settings, which appears here, scroll down to {{company}}, click it, and turn on Allow notifications.",
+      "Come back to {{company}}. The check appears here by itself."
+    ],
+    "help": "Updates also appear in the app and menu bar, so you will always have a way to install them even if notifications are off.",
+    "row": "Allow notifications",
+    "switch": "Notifications"
+  }
+]

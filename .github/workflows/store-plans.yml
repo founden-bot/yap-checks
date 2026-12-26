@@ -1,0 +1,66 @@
+# The Microsoft Store edition with its own plans: build the packages once, then test them side by side (the usual
+# package test on Windows Server; the plans on Windows Server and on Windows 11).
+name: store-plans
+on:
+  workflow_dispatch:
+env:
+  YAP_APP_STEPS: 'off'
+defaults:
+  run:
+    working-directory: desktop
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node tests/windows-package-files.cjs
+      - run: node ci/library.cjs
+      - run: npm ci --no-audit --no-fund
+      - name: Pack a preview license into these test packages only
+        run: node -e "const f='license-config.json',c=require('./'+f);c.launched=false;require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
+      - run: npx electron-builder --win appx --x64 --arm64 --config brand-build.win.json --publish never
+      - uses: actions/upload-artifact@v4
+        with: { name: packages, path: 'desktop/dist-win/*-store-*.appx', retention-days: 2 }
+  package:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - shell: powershell
+        run: ./ci/make-recordings.ps1
+      - uses: actions/download-artifact@v4
+        with: { name: packages, path: desktop/dist-win }
+      - shell: powershell
+        run: ./tests/windows-msix.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: package-results, path: desktop/ci-results, if-no-files-found: ignore }
+  plans:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, windows-11-arm] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci --no-audit --no-fund
+      - run: npx install-electron
+      - run: node tests/windows-store-plans.cjs
+      - uses: actions/download-artifact@v4
+        with: { name: packages, path: desktop/dist-win }
+      - shell: powershell
+        run: ./tests/windows-store-plans.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'plans-results-${{ matrix.os }}', path: desktop/ci-results, if-no-files-found: ignore }

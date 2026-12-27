@@ -1,0 +1,28 @@
+name: Typing into a Screen Sharing window
+on:
+  push:
+    branches: [mac-screen-sharing, mac-screen-sharing-list]
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        part: [list]
+
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CASES: ${{ matrix.cases }}
+      BINS: ${{ matrix.bins }}
+      LABS: ${{ matrix.labs }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash run.sh ${{ matrix.part == 'list' && 'list' || 'plain' }}
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "${{ matrix.part }}-${{ matrix.os }}", path: out }

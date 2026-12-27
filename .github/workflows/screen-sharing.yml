@@ -1,0 +1,32 @@
+name: Typing into a Screen Sharing window
+on:
+  push:
+    branches: [mac-screen-sharing]
+concurrency: { group: mac-screen-sharing, cancel-in-progress: true }
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+        part: [cases, again, rests]
+        include:
+          - { part: cases, cases: "sentence signs lines mixed long", bins: "input-sale input-next", labs: "" }
+          - { part: again, cases: "mixed mixed mixed mixed mixed mixed", bins: "input-next", labs: "" }
+          # LAB: pause after a key, rest after a change of modifiers, rest before it (microseconds), device bits, modifier keys pressed, road
+          - { part: rests, cases: "sentence", bins: "", labs: "3000,0,3000,1,1,pid 3000,3000,0,1,1,pid 3000,12000,12000,1,1,pid 1000,12000,12000,1,1,pid 1000,6000,6000,1,1,pid" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CASES: ${{ matrix.cases }}
+      BINS: ${{ matrix.bins }}
+      LABS: ${{ matrix.labs }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash run.sh plain
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "${{ matrix.part }}-${{ matrix.os }}", path: out }

@@ -1,0 +1,16 @@
+name: Speech without a connection
+on:
+  push:
+    branches: [mac-offline-proof]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the signed speech engine in the public Mac download
+        run: node engine.mjs

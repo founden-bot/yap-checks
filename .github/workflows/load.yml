@@ -1,0 +1,57 @@
+name: Setapp framework startup in a minimal Electron app
+on:
+  push:
+    branches: [framework-start]
+permissions: {}
+jobs:
+  launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    steps:
+      - name: Load both framework versions before app readiness
+        run: |
+          set -eu
+          npm install --ignore-scripts --no-audit --no-fund electron@44.4.3
+          node node_modules/electron/install.js
+          binary=node_modules/electron/dist/Electron.app/Contents/MacOS/Electron
+          mkdir probe
+          echo '{"name":"load-test","version":"1.0.0","main":"start.cjs"}' > probe/package.json
+          cat > probe/start.cjs <<'JS'
+          const {app} = require('electron');
+          console.log('Starting', process.env.VERSION, process.versions.electron, process.arch);
+          const f = require('./setapp-framework/lib/setapp.js');
+          f.SetappManager.logLevel = f.SETAPP_LOG_LEVEL.WARNING;
+          f.SetappManager.setLogHandle(() => {});
+          app.whenReady().then(() => setTimeout(() => {
+            console.log('READY', process.env.VERSION);
+            app.exit(0);
+          }, 1200));
+          JS
+          result=0
+          for VERSION in 5.5.6 5.6.0; do
+            export VERSION
+            archive=$(npm pack --silent --ignore-scripts "@setapp/framework-wrapper@$VERSION")
+            if [ "$VERSION" = 5.6.0 ]; then
+              expected='TmaFn7t54mHVro94JI0chOeSwRoM5/XvblQQfVvSNXEYZFJE+WzrBuxjptKDWn5yKV6ErHxmDCN7Q7kns3XiLQ=='
+            else
+              expected='C3dQ1Z+C3tGPDLBWOFmYviSsLTB+ovdsHI3DcIwY0digNIOOv2LTjj71n4I959MWyWepPqCkvRXYcVy6hV+vHw=='
+            fi
+            test "$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)" = "$expected"
+            tar xzf "$archive" package/nodejs/dist
+            mv package/nodejs/dist probe/setapp-framework
+            code=0
+            perl -e 'alarm 30; exec @ARGV' "$binary" --mute-audio "$PWD/probe" > "$VERSION.log" 2>&1 || code=$?
+            tail -12 "$VERSION.log"
+            if [ "$code" = 0 ] && grep -q "READY $VERSION" "$VERSION.log"; then
+              echo "PASS framework $VERSION"
+            else
+              echo "FAIL framework $VERSION exit $code"
+              result=1
+            fi
+            mv probe/setapp-framework "tested-$VERSION"
+          done
+          exit "$result"

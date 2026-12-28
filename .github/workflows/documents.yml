@@ -1,0 +1,29 @@
+name: Two desktop editors and a second session
+on: push
+permissions:
+  contents: read
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  documents:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        edition: [released, candidate]
+    env:
+      YAP_CI_APP: ${{ matrix.edition }}
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Record synthetic work notes and dictate through the installed app
+        shell: powershell
+        run: ./documents.ps1
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: documents-${{ matrix.edition }}
+          path: out

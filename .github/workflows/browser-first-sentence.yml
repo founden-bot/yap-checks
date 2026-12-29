@@ -1,0 +1,32 @@
+name: A first short sentence into a browser on a Mac
+on:
+  push:
+    branches: [mac-signed-browser]
+permissions:
+  contents: write
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: "Google Chrome", os: macos-15, talks: "600 1000 1700 2400", pages: "textarea editor big-page" }
+          - { app: "Google Chrome", os: macos-26, talks: "600 1000 1700 2400", pages: "textarea editor big-page" }
+          - { app: "Microsoft Edge", os: macos-26, talks: "600 1000 1700 2400", pages: "textarea editor big-page" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      TALKS: ${{ matrix.talks }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: Verify the held archive from the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash archive.sh
+      - name: Run
+        run: bash run.sh "${{ matrix.app }}" ${{ matrix.pages }}
+      - name: Results
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "first-${{ matrix.app }}-${{ matrix.os }}-${{ strategy.job-index }}", path: out }

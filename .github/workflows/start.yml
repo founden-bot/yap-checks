@@ -1,0 +1,19 @@
+name: Windows setup and local dictation
+on:
+  push:
+    branches: [windows-first-dictation]
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      YAP_APP_STEPS: 'off'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: First launch with a slow bar, then dictation with outbound access blocked
+        shell: powershell
+        run: ./check.ps1

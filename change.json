@@ -1,0 +1,14 @@
+[
+  [
+    "let modelRetryTimer = null, modelClaimCheck = null;",
+    "let modelRetryTimer = null, modelClaimCheck = null;\nlet speechReceiver = null;"
+  ],
+  [
+    "  if (shuttingDown || !speechSetup) return false;",
+    "  if (shuttingDown || !speechSetup) return false;\n  if (platform.WINDOWS && (!overlayReady || !liveWindow(overlay) || speechReceiver !== overlay.webContents.mainFrame)) return false;"
+  ],
+  [
+    "  if (value === 'idle') setTimeout(prepareModelWhenDue, 1000).unref?.();",
+    "  if (value === 'idle' && platform.WINDOWS && speechReceiver !== event.senderFrame) {\n    speechReceiver = event.senderFrame;\n    prepareModelWhenDue();\n  } else if (value === 'idle') setTimeout(prepareModelWhenDue, 1000).unref?.();"
+  ]
+]

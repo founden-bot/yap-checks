@@ -1,0 +1,7 @@
+# Does Windows dictation work offline?
+
+This check installs the public x64 version of [Yap for Windows](https://yapapp.cc/windows?utm_source=github&utm_medium=readme&utm_campaign=windows_offline&utm_content=windows-check), verifies the installer digest, and prepares speech while online. It restores the original app files, blocks outbound connections for the app and its helpers on the Windows runner, then uses a synthetic microphone and Ctrl + Win to dictate into Notepad. Look for the actual Notepad text in [the run log](https://github.com/founden-bot/yap-checks/actions/workflows/start.yml?query=branch%3Awindows-first-dictation). The recording ends in silence so it cannot loop during the key hold. Both the unmodified app and the proposed setup fix must type the complete sentence once, including punctuation.
+
+It also tests a proposed Windows setup fix. A delay of 900 milliseconds before the app registers its listener forces the window to appear first. Compare the time to start speech preparation with and without the change applied. The model can be cached across launches, so this is not a test of download speed.
+
+This is a test of one release on a disposable runner. It does not show that the app never connects when online, how long a plan works offline or what another editor does with the text. Setup reports are disabled for the test machine. Use your own device and fictional text to check your workflow.

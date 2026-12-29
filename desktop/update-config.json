@@ -1,0 +1,8 @@
+{
+  "feedURL": "https://yapapp.cc/api/desktop/update",
+  "windowsReleaseKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAvcJrLLtUg5x17gennCT2M6kNHTa8tLAIRpnikJXdYow=\n-----END PUBLIC KEY-----\n",
+  "microsoftStore": {
+    "productId": "9N43FGHT4TWP",
+    "identityName": "O-megaEnterprise.YapDictation"
+  }
+}

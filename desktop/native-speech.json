@@ -1,0 +1,198 @@
+{
+  "engine": "parakeet-ultra",
+  "sdkVersion": "0.17.4",
+  "model": "FluidInference/parakeet-ultra-coreml",
+  "cacheDirectory": "parakeet-ultra",
+  "downloadBytes": 802936589,
+  "revision": "95eaa59a39d4394f047a4dc5cce480388a60d1b6",
+  "verifiedOn": "2026-09-25",
+  "minimumMacOS": 14,
+  "computeUnits": "cpuAndGPU",
+  "minimumGpuMemoryGB": 12,
+  "lowMemoryComputeUnits": "cpuAndNeuralEngine",
+  "languages": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "pt",
+    "ru",
+    "uk",
+    "hr",
+    "sl",
+    "lv",
+    "lt",
+    "et",
+    "fi",
+    "sv",
+    "da",
+    "nl",
+    "pl",
+    "cs",
+    "sk",
+    "hu",
+    "ro",
+    "bg",
+    "el",
+    "mt"
+  ],
+  "sampleRate": 16000,
+  "maxAudioSeconds": 300,
+  "idleMs": 600000,
+  "wakeAfterMs": 10000,
+  "nonLatinScripts": {
+    "cyrillic": [
+      "ru",
+      "uk",
+      "bg"
+    ],
+    "greek": [
+      "el"
+    ]
+  },
+  "prepareTimeoutMs": 300000,
+  "downloadMirrors": [
+    "https://yapapp.cc/api/speech-model"
+  ],
+  "downloadStallMs": 60000,
+  "downloadRetryMs": [
+    2000,
+    5000,
+    15000,
+    30000,
+    60000
+  ],
+  "transcriptionTimeoutMs": 180000,
+  "longDictation": {
+    "wholeSeconds": 15,
+    "minPieceSeconds": 8,
+    "maxPieceSeconds": 12,
+    "minTailSeconds": 2,
+    "minLookbehindSeconds": 0.3,
+    "maxLookbehindSeconds": 1.5,
+    "minLookaheadSeconds": 0.3,
+    "maxLookaheadSeconds": 1.5,
+    "pauseLevel": 0.5,
+    "handOverMatchSeconds": 0.5,
+    "handOverContextSeconds": 0.8,
+    "maxSplitDepth": 3,
+    "silencePaddings": [
+      [
+        0,
+        0.3
+      ],
+      [
+        0,
+        0.6
+      ],
+      [
+        0.3,
+        0.3
+      ]
+    ],
+    "silenceGate": {
+      "tokenSeconds": 0.32,
+      "minimumGapSeconds": 2.5,
+      "minimumSpeechSeconds": 1.2,
+      "voiceLevel": 0.5,
+      "blankSpeechSeconds": 0.24
+    },
+    "reHearingBudgetSeconds": 1.2,
+    "reHearingBudgetPerAudioSecond": 0.05
+  },
+  "license": "CC-BY-4.0",
+  "attribution": "Parakeet Ultra by Moondream, based on NVIDIA Parakeet TDT v3. Core ML conversion by FluidInference.",
+  "languageDetection": {
+    "engine": "whisper.cpp",
+    "version": "1.9.4",
+    "sourceSha256": "57e280cee375ab02425b806ad5146b99f6eb9357e3c2b31357c8a6af2e2e44ae",
+    "model": "ggerganov/whisper.cpp",
+    "revision": "5359861c739e955e79d9a303bcbc70fb988958b1",
+    "filename": "ggml-large-v3-turbo-q5_0.bin",
+    "sha256": "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2",
+    "bytes": 574041195,
+    "minimumMacOS": 13,
+    "license": "MIT"
+  },
+  "windows": {
+    "engine": "parakeet-tdt-0.6b-v3",
+    "model": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8",
+    "revision": "2bda32ec70b097a55adaa07d9a7173915b43cc78",
+    "cacheDirectory": "parakeet-v3-int8",
+    "verifiedOn": "2026-10-05",
+    "files": {
+      "encoder": {
+        "filename": "encoder.int8.onnx",
+        "bytes": 652184281,
+        "sha256": "acfc2b4456377e15d04f0243af540b7fe7c992f8d898d751cf134c3a55fd2247"
+      },
+      "decoder": {
+        "filename": "decoder.int8.onnx",
+        "bytes": 11845275,
+        "sha256": "179e50c43d1a9de79c8a24149a2f9bac6eb5981823f2a2ed88d655b24248db4e"
+      },
+      "joiner": {
+        "filename": "joiner.int8.onnx",
+        "bytes": 6355277,
+        "sha256": "3164c13fc2821009440d20fcb5fdc78bff28b4db2f8d0f0b329101719c0948b3"
+      },
+      "tokens": {
+        "filename": "tokens.txt",
+        "bytes": 93939,
+        "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d"
+      }
+    },
+    "runtime": {
+      "engine": "sherpa-onnx",
+      "version": "1.13.8",
+      "header": {
+        "url": "https://raw.githubusercontent.com/k2-fsa/sherpa-onnx/v1.13.8/sherpa-onnx/c-api/c-api.h",
+        "sha256": "2a1b95084be8fd1deb3228fcad2fd3f7f0258b64582f7402281ec174c7b7f4ce"
+      },
+      "libraries": {
+        "x64": {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-no-tts-lib.tar.bz2",
+          "sha256": "a1253e665c4f236119c443c8932a8acfca32a546c78c05962d483c9a0eae21b7"
+        },
+        "arm64": {
+          "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-win-arm64-shared-MT-Release-no-tts-lib.tar.bz2",
+          "sha256": "99dfc042b3d8038cdada8f952faf09d4635c3707c174d2ecf4c16bd8c0e71feb"
+        }
+      },
+      "license": "Apache-2.0 (sherpa-onnx), MIT (ONNX Runtime)"
+    },
+    "license": "CC-BY-4.0",
+    "attribution": "NVIDIA Parakeet TDT 0.6B v3. ONNX conversion by the sherpa-onnx project."
+  },
+  "ios": {
+    "minimumIOS": 17,
+    "computeUnits": "cpuAndNeuralEngine",
+    "minimumMemoryGB": 6,
+    "minimumChip": {
+      "iPhone": 13,
+      "iPad": 13
+    }
+  },
+  "android": {
+    "minimumSdk": 29,
+    "minimumMemoryGB": 3,
+    "runtime": {
+      "engine": "sherpa-onnx",
+      "version": "1.13.8",
+      "aar": {
+        "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-1.13.8.aar",
+        "sha256": "633c24321e06b1fe79feafa03ea16cbc0f8a286641e2da3559bac91bdb13bd96"
+      },
+      "abis": [
+        "arm64-v8a",
+        "x86_64"
+      ],
+      "license": "Apache-2.0 (sherpa-onnx), MIT (ONNX Runtime)"
+    }
+  },
+  "primaryWait": {
+    "afterSeconds": 12,
+    "maxMs": 45000
+  }
+}

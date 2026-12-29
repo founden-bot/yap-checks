@@ -1,0 +1,4 @@
+
+        <desktop:Extension Category="windows.startupTask" Executable="app\Yap.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--opened-at-login">
+          <desktop:StartupTask TaskId="YapStartup" Enabled="true" DisplayName="Yap" />
+        </desktop:Extension>

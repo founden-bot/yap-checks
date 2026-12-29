@@ -1,0 +1,60 @@
+# Microsoft Store edition: build the MSIX package (electron-builder target appx) and test it
+# installed: manifest declarations, the quiet sign-in launch, and dictation into Notepad.
+# Source of truth: desktop/ in the Yap company workspace; this repository only receives copies.
+name: msix
+on:
+  workflow_dispatch:
+# Test machines are not installs: YAP_APP_STEPS=off keeps the app's setup report (desktop/app-steps.cjs) off the
+# website for every app these steps start (the Store test package is also unlaunched, which reports nothing).
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  msix:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the speech library from npm and check it against the app's checksums
+        run: node ci/library.cjs
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: Install exact build tools from the lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Pack a preview license into this test package only (no subscription needed)
+        run: node -e "const f='license-config.json',c=require('./'+f);c.launched=false;require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
+      - name: Build the Store package (x64)
+        run: npx electron-builder --win appx --x64 --config brand-build.win.json --publish never
+      - name: Install the package, check its declarations and login launch, dictate into Notepad
+        shell: powershell
+        run: ./tests/windows-msix.ps1
+      - name: Photograph the installed package (Store screenshots of this build)
+        shell: powershell
+        run: ./tests/windows-store-shots.ps1
+      - name: Keep the screenshots in a draft release (the artifact allowance runs out in busy months)
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem ci-results/store-shots/*.png, ci-results/store-raw/*.png -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          if ($files.Count) { gh release create "msix-$env:GITHUB_RUN_ID" @files --repo $env:GITHUB_REPOSITORY --draft --target $env:GITHUB_SHA --title "Store test screenshots (run $env:GITHUB_RUN_ID)" --notes "Screenshots of the test Store package." }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: msix-results
+          path: desktop/ci-results
+          if-no-files-found: ignore

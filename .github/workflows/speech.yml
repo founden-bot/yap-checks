@@ -1,0 +1,24 @@
+# Quick run of the Windows speech engine test only (no app build).
+name: speech
+on:
+  workflow_dispatch:
+jobs:
+  speech:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: Parakeet speech engine (speech.exe and sherpa-onnx)
+        run: node tests/windows-native-speech.cjs

@@ -1,0 +1,25 @@
+name: dictation keys pressed for real on Windows
+on:
+  push:
+    branches: [win-keys]
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ os: windows-2025, arch: x64 }, { os: windows-2022, arch: x64 }, { os: windows-11-arm, arch: arm64 }] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:keys.exe Keys.cs
+          if ($LASTEXITCODE) { exit 1 }
+          Get-Process WWAHost, CloudExperienceHost* -ErrorAction SilentlyContinue | Stop-Process -Force
+          .\${{ matrix.arch }}\hotkeys.exe --test | Select-Object -Last 3
+          $p = Start-Process -FilePath .\keys.exe -ArgumentList "${{ matrix.arch }}\hotkeys.exe" -RedirectStandardOutput out.txt -PassThru -NoNewWindow
+          $null = $p.Handle
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); Get-Content out.txt; "FAIL: not finished in 5 minutes"; exit 1 }
+          Get-Content out.txt -Encoding UTF8
+          exit $p.ExitCode

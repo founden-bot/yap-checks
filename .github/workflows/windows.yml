@@ -1,0 +1,75 @@
+# Windows build and test runs for the Yap desktop app, on GitHub's free machines.
+name: windows
+on:
+  workflow_dispatch:
+# Test machines are not installs: YAP_APP_STEPS=off keeps the app's setup report (desktop/app-steps.cjs) off the
+# website for every app these steps start.
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    # contents: write lets the run attach its tested installers to a draft release of this repository.
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch the speech library from npm and check it against the app's checksums
+        run: node ci/library.cjs
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: Windows helpers (gesture rules, hotkey protocol and hook, typing into Notepad)
+        run: node tests/windows-helpers.cjs
+      - name: Parakeet speech engine (speech.exe and sherpa-onnx) transcribes English, German, French and Spanish
+        run: node tests/windows-native-speech.cjs
+      - name: Store rating line (Microsoft Store edition only, after 25 delivered dictations, answered once)
+        run: node tests/store-rating.cjs
+      - name: Install exact build tools from the lockfile
+        run: npm ci --no-audit --no-fund
+      - name: Shared speech engine transcribes a dictation sample
+        run: npx electron tests/windows-speech.cjs
+      - name: Build the installers
+        run: npx electron-builder --win --config brand-build.win.json --publish never
+      - name: Install, launch and screenshot
+        shell: pwsh
+        run: ./tests/windows-smoke.ps1
+      - name: Dictate into Notepad with the installed app
+        shell: pwsh
+        run: ./tests/windows-dictation.ps1
+      - name: The stop after the try, as a Store install meets it on its second day (bar, Create account, email field)
+        shell: pwsh
+        run: ./tests/windows-stop.ps1
+      - name: Silent update install replaces the running app and reopens it
+        shell: pwsh
+        run: ./tests/windows-update-install.ps1
+      # Test evidence only: a full Actions storage allowance must not turn a green run red.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: windows-results
+          path: desktop/ci-results
+          if-no-files-found: ignore
+      # The tested installers wait in a draft release (ci-<run id>), which only the repository's owner sees.
+      - name: Keep the tested installers in a draft release
+        if: success()
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $files = @("dist-win/Yap-$version-win-x64.exe", "dist-win/Yap-$version-win-arm64.exe")
+          foreach ($file in $files) { if (-not (Test-Path $file)) { throw "missing $file" } }
+          gh release create "ci-$env:GITHUB_RUN_ID" @files --repo $env:GITHUB_REPOSITORY --draft --target $env:GITHUB_SHA --title "Yap $version (run $env:GITHUB_RUN_ID)" --notes "Tested installers of run $env:GITHUB_RUN_ID."
+          if ($LASTEXITCODE -ne 0) { throw "gh release create failed" }

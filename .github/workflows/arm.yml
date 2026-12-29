@@ -1,0 +1,59 @@
+# Windows on Arm: helper and speech engine tests on an arm64 runner.
+name: arm
+on:
+  workflow_dispatch:
+# Test machines are not installs: YAP_APP_STEPS=off keeps the app's setup report (desktop/app-steps.cjs) off the
+# website for every app these steps start.
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  arm:
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          architecture: arm64
+      - name: Speak the test sentences (no recording is kept in this repository)
+        shell: powershell
+        run: ./ci/make-recordings.ps1
+      - name: Node runs natively on arm64
+        run: node -e "console.log(process.arch); if (process.arch !== 'arm64') process.exit(1)"
+      - name: What is in front on this desktop
+        continue-on-error: true
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          Add-Type -Name F -Namespace Yap -MemberDefinition '[DllImport("user32.dll")] public static extern System.IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(System.IntPtr h, out uint p);'
+          $p = 0; [void][Yap.F]::GetWindowThreadProcessId([Yap.F]::GetForegroundWindow(), [ref]$p)
+          Get-Process -Id $p | Format-List ProcessName, Id, MainWindowTitle, Path | Out-String | Write-Host
+          query session | Out-String | Write-Host
+          New-Item -ItemType Directory -Force ci-results | Out-Null
+          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("ci-results\\arm-desktop.png")
+      - name: Close the first sign-in privacy screen this image leaves open
+        if: always()
+        shell: powershell
+        run: |
+          Get-Process WWAHost -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 3
+      - name: Windows helpers on arm64 (gesture rules, hotkey protocol and hook, typing into Notepad)
+        if: always()
+        run: node tests/windows-helpers.cjs
+      - name: Parakeet speech engine on arm64
+        if: always()
+        run: node tests/windows-native-speech.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arm-results
+          path: desktop/ci-results
+          if-no-files-found: ignore

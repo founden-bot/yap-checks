@@ -1,0 +1,21 @@
+# Quick run of the Windows helper tests only (no app build).
+name: helpers
+on:
+  workflow_dispatch:
+jobs:
+  helpers:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark this runner as a test machine, so the app never reports its setup steps (desktop/main.js testMachine)
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Windows helpers (gesture rules, hotkey protocol and hook, typing into Notepad)
+        run: node tests/windows-helpers.cjs

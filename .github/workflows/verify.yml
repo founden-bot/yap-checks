@@ -1,0 +1,22 @@
+name: Speech without a connection
+on:
+  push:
+    branches: [browser-offline-proof]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Chromium
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends espeak-ng
+          npm install --no-audit --no-fund --no-save playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: Test the live browser and purchase path
+        run: node browser.mjs

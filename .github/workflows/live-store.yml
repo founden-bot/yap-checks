@@ -1,0 +1,19 @@
+name: live-store
+on: push
+permissions:
+  contents: read
+  statuses: write
+jobs:
+  live-path:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, install, dictate, reach the stop, make the account, open the checkout
+        shell: powershell
+        run: ./live-path.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: live-path, path: results, retention-days: 1 }

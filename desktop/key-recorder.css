@@ -1,0 +1,15 @@
+.recorder-keys{display:inline-flex;flex-wrap:wrap;gap:4px}.recorder-keys kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--paper);color:var(--ink);font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;white-space:nowrap}
+.key-choice{display:flex;align-items:center;gap:10px;flex:none}
+.key-recorder{margin-top:14px;scroll-margin:16px}.key-recorder[hidden]{display:none}
+.recorder-slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;min-height:84px;padding:14px 18px;border:1.5px dashed var(--line);border-radius:12px;background:var(--paper);text-align:center}
+.recorder-slot[hidden]{display:none}.recorder-slot .recorder-keys{gap:6px}.recorder-slot .recorder-keys kbd{min-width:42px;height:40px;padding:0 12px;border-radius:9px;font-size:17px}
+.key-recorder[data-phase=listening] .recorder-slot,.key-recorder[data-phase=proving] .recorder-slot{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 14%,transparent)}
+.key-recorder[data-phase=proved] .recorder-slot,.key-recorder[data-phase=unproved] .recorder-slot{border-style:solid}
+.recorder-line{font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}.recorder-done{color:var(--blue-deep)}
+.recorder-notice{margin-top:10px;scroll-margin:16px;padding:12px 14px;border:1px solid var(--blue);border-radius:12px;background:var(--wash);font-size:13px;line-height:1.55;color:var(--ink)}
+.recorder-notice[hidden]{display:none}.recorder-notice strong{display:block;font-weight:650;color:var(--ink)}.recorder-notice p{margin:4px 0 0;overflow-wrap:anywhere}
+.recorder-notice[data-tone=quiet]{border-color:var(--line);background:transparent;color:var(--muted)}.recorder-notice[data-tone=quiet] strong{color:var(--ink);font-weight:600}
+.recorder-actions{flex-wrap:wrap;margin-top:12px}.recorder-actions button{min-height:34px;font-size:12px}
+.setup-key{margin-top:14px}.setup-key[hidden],.setup-key-now[hidden]{display:none}.setup-key .key-recorder{margin-top:0}
+.setup-key-now{display:grid;gap:12px;justify-items:start}.setup-key-now .recorder-keys kbd{min-width:42px;height:40px;padding:0 12px;border-radius:9px;font-size:17px}.setup-key-now .actions{margin-top:0}
+#keys-card .setting-row{flex-wrap:wrap}#keys-card .setting-row>div:first-child{flex:1 1 230px;min-width:0}#keys-card .key-choice{margin-left:auto;max-width:100%;flex-wrap:wrap;justify-content:flex-end}

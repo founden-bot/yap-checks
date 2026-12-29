@@ -1,0 +1,1 @@
+Yap Store install check

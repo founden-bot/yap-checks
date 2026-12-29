@@ -1,0 +1,78 @@
+# Installs Yap from the Microsoft Store the way a PC does, and says what Windows answered.
+name: storeinstall
+on:
+  push:
+    branches: [store-install]
+env:
+  YAP_APP_STEPS: 'off'
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - name: Mark this runner as a test machine
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force "$env:ProgramData\Yap" | Out-Null; Set-Content "$env:ProgramData\Yap\test-machine" 'GitHub Actions test runner'
+      - name: The machine
+        shell: powershell
+        run: |
+          (Get-CimInstance Win32_OperatingSystem) | Format-List Caption, Version, OSArchitecture
+          "Store: $((Get-AppxPackage Microsoft.WindowsStore).Version)  Installer: $((Get-AppxPackage Microsoft.DesktopAppInstaller).Version)"
+          if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.DesktopAppInstaller_8wekyb3d8bbwe -ErrorAction SilentlyContinue; Start-Sleep 5 }
+          $w = (Get-AppxPackage Microsoft.DesktopAppInstaller).InstallLocation; $w | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $env:PATH = "$w;$env:PATH"
+          winget --version
+      - name: Control app from the Store
+        continue-on-error: true
+        shell: powershell
+        run: winget install --id 9P0RGDDL9N1J --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity; "exit $LASTEXITCODE"; exit 0
+      - name: Yap from the Store
+        shell: powershell
+        run: |
+          $t = Get-Date
+          winget install --id 9N43FGHT4TWP --source msstore --accept-package-agreements --accept-source-agreements --disable-interactivity
+          "exit $LASTEXITCODE after $([int]((Get-Date)-$t).TotalSeconds)s"
+          Get-AppxPackage *Yap* | Format-List Name, Version, Architecture, SignatureKind, Status, InstallLocation
+          exit 0
+      - name: The web installer
+        shell: powershell
+        run: |
+          if (Get-AppxPackage *YapDictation*) { 'already installed'; exit 0 }
+          Invoke-WebRequest 'https://get.microsoft.com/installer/download/9N43FGHT4TWP' -OutFile "$env:TEMP\yap-web.exe" -UseBasicParsing
+          Get-AuthenticodeSignature "$env:TEMP\yap-web.exe" | Format-List Status, SignerCertificate
+          Start-Process "$env:TEMP\yap-web.exe" -ArgumentList '/silent'
+          for ($i=0; $i -lt 48; $i++) { Start-Sleep 5; if (Get-AppxPackage *Yap*) { "installed after $($i*5+5)s"; break } }
+          Get-AppxPackage *Yap* | Format-List Name, Version, Architecture, SignatureKind, Status
+          exit 0
+      - name: Starts
+        shell: powershell
+        run: |
+          $p = Get-AppxPackage *Yap* | Select-Object -First 1
+          if (-not $p) { 'not installed'; exit 0 }
+          $id = (Get-AppxPackageManifest $p).Package.Applications.Application.Id
+          Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!$id"
+          Start-Sleep 25
+          Get-Process | Where-Object { $_.Path -like "$($p.InstallLocation)*" } | Format-Table ProcessName, Id, WorkingSet64, StartTime
+          New-Item -ItemType Directory -Force shots | Out-Null
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$PWD\shots\screen.png")
+      - name: What Windows logged
+        if: always()
+        shell: powershell
+        run: |
+          foreach ($l in 'Microsoft-Windows-AppXDeploymentServer/Operational','Microsoft-Windows-Store/Operational') {
+            "== $l"
+            Get-WinEvent -LogName $l -MaxEvents 600 -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'Yap|9N43' -or $_.LevelDisplayName -eq 'Error' } | Sort-Object TimeCreated | Select-Object -Last 25 | ForEach-Object { $m = $_.Message -replace '\s+',' '; "$($_.TimeCreated.ToString('HH:mm:ss')) [$($_.Id) $($_.LevelDisplayName)] $($m.Substring(0,[Math]::Min(260,$m.Length)))" }
+          }
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.os }}
+          path: shots
+          if-no-files-found: ignore

@@ -1,0 +1,37 @@
+name: Yap Voice Typing in Chrome and Firefox
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, languages]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Unpack the builds and place the spoken sentence
+        run: |
+          mkdir -p /tmp/ext-test && cp extension/test/dictation.wav /tmp/ext-test/
+          for b in chrome firefox; do mkdir -p extension/dist/$b && unzip -qo extension/dist/yap-voice-typing-$b.zip -d extension/dist/$b; done
+          google-chrome --version; which firefox && firefox --version || true
+      - name: Run
+        working-directory: extension
+        env: { CI: "1", YAP_CHROME: google-chrome }
+        run: |
+          if [ "${{ matrix.browser }}" = chrome ]; then node scripts/test-chrome.mjs
+          elif [ "${{ matrix.browser }}" = languages ]; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk >/dev/null; node scripts/test-languages.mjs
+          else
+            # Firefox runs no audio at all on a machine without a sound device: a silent one stands in for it.
+            sudo apt-get update -qq && sudo apt-get install -y -qq pulseaudio pulseaudio-utils >/dev/null
+            pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=quiet; pactl set-default-sink quiet; pactl info | grep -i sink
+            export YAP_FIREFOX="$(which firefox)"
+            npx --yes web-ext@10.8.0 lint -s dist/firefox || true
+            node scripts/test-firefox.mjs
+          fi
+      - name: What the test page and the extension's pages looked like
+        if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "${{ matrix.browser }}", path: extension/test/out }

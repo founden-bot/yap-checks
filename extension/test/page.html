@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compose: Yap Voice Typing test page</title>
+  <style>
+    :root { --ink: #1d2433; --muted: #667085; --line: #e4e7ec; --blue: #4C82E8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #f2f4f8; }
+    .top { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 28px; background: #fff; border-bottom: 1px solid var(--line); }
+    .logo { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .search { flex: 1; max-width: 560px; height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; font: inherit; background: #f7f8fa; }
+    .layout { display: grid; grid-template-columns: 200px 1fr 300px; gap: 24px; padding: 24px 28px; }
+    nav a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 500; }
+    nav a.on { background: #e8eefc; color: #2f5fc4; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+    .compose header { padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .field { display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+    .field label { color: var(--muted); width: 60px; font-size: 14px; }
+    .field input { flex: 1; border: 0; height: 44px; font: inherit; outline: none; background: transparent; }
+    #body { min-height: 220px; padding: 18px 20px; outline: none; }
+    #body:empty::before { content: attr(data-placeholder); color: #98a2b3; }
+    .compose footer { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; gap: 10px; }
+    .send { background: var(--blue); color: #fff; border: 0; border-radius: 999px; padding: 8px 20px; font: 600 14px/1 system-ui; }
+    aside h3 { margin: 0 0 8px; font-size: 14px; }
+    aside .card { padding: 16px; }
+    #notes { width: 100%; min-height: 150px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
+    #locked { margin-top: 16px; min-height: 64px; padding: 10px 12px; border: 1px dashed #d0d5dd; border-radius: 10px; color: var(--muted); font-size: 13px; }
+    #register { display: none; margin: 0 28px 28px; border-collapse: collapse; }
+    .register #register { display: table; }
+    #register td { padding: 8px 12px; border: 1px solid var(--line); background: #fff; }
+    #register textarea { width: 460px; font: inherit; }
+    .shots #locked, .shots .locked-label { display: none; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo"></div>
+    <input class="search" id="search" type="search" placeholder="Search mail" aria-label="Search mail">
+  </div>
+  <div class="layout">
+    <nav><a class="on" href="#">Inbox</a><a href="#">Starred</a><a href="#">Sent</a><a href="#">Drafts</a></nav>
+    <section class="card compose">
+      <header>New message</header>
+      <div class="field"><label for="to">To</label><input id="to" type="email" value="maria@example.com"></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" type="text" placeholder="Subject"></div>
+      <div id="body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message body" data-placeholder="Write your message"></div>
+      <footer><button class="send" type="button">Send</button></footer>
+    </section>
+    <aside>
+      <div class="card">
+        <h3><label for="notes">Notes</label></h3>
+        <textarea id="notes" placeholder="Jot something down"></textarea>
+        <p class="locked-label" style="margin:14px 0 0;font-size:13px;color:#667085">Canvas-style editor (refuses typed text):</p>
+        <div id="locked" contenteditable="true" aria-label="Locked editor"></div>
+      </div>
+    </aside>
+  </div>
+  <!-- A register (?register): a pupil a row, the way report systems ask for comments. -->
+  <table id="register"><tbody>
+    <tr><td>Novak, Marija</td><td>7B</td><td><textarea id="marija" rows="3"></textarea></td></tr>
+    <tr><td>Nowak, Kacper</td><td>7B</td><td><textarea id="kacper" rows="3"></textarea></td></tr>
+    <tr><td>Novak, Marija</td><td>7B</td><td><textarea id="short" rows="3" maxlength="40"></textarea></td></tr>
+    <tr><td>Novak, Marija</td><td>7B</td><td><textarea id="full" rows="3" maxlength="12">Twelve signs</textarea></td></tr>
+  </tbody></table>
+  <!-- An editor in a frame of its own (?frame), the way TinyMCE puts one in Moodle and many report systems. -->
+  <iframe id="frame" title="Comment" hidden style="display:none;margin:0 28px 28px;width:700px;height:160px;border:1px solid var(--line);background:#fff" srcdoc="<!DOCTYPE html><html><body contenteditable='true'></body></html>"></iframe>
+  <script>
+    if (location.search.includes('frame')) { const frame = document.getElementById('frame'); frame.hidden = false; frame.style.display = 'block'; document.querySelector('.layout').before(frame); }
+    if (location.search.includes('register')) document.body.classList.add('register');
+    if (location.search.includes('pupil')) document.querySelector(location.search.includes('frame') ? '#frame' : 'aside h3').insertAdjacentHTML('beforebegin', '<h2 style="font-size:16px;margin:0 0 6px">Marija Novak</h2>');
+    if (location.search.includes('shots')) document.body.classList.add('shots');
+    // Counts real input events, the signal React and other frameworks listen to.
+    window.inputEvents = { notes: 0, body: 0, subject: 0, search: 0 };
+    for (const id of Object.keys(window.inputEvents)) document.getElementById(id).addEventListener('input', () => window.inputEvents[id]++);
+    // Simulates an editor that draws its own text (Google Docs style): whatever lands in its
+    // input element is thrown away, so inserted text never sticks.
+    const locked = document.getElementById('locked');
+    locked.addEventListener('beforeinput', (event) => event.preventDefault());
+    locked.addEventListener('input', () => { locked.textContent = ''; });
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+name: Choosing a dictation key in the whole Mac app
+on:
+  push:
+    branches: [mac-key-choice]
+permissions: { contents: write }
+concurrency: { group: "${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-26] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$(plutil -extract asset raw -o - app.json)" > app.zip
+          echo "$(plutil -extract sha256 raw -o - app.json)  app.zip" | shasum -a 256 -c -
+      - run: bash keys-app.sh
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with: { name: "key-choice-${{ matrix.os }}", path: results, retention-days: 3 }

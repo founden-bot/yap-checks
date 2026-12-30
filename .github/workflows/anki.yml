@@ -1,0 +1,20 @@
+name: Anki desktop editor integration
+on: push
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    env:
+      QTWEBENGINE_CHROMIUM_FLAGS: --disable-gpu --mute-audio --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install "aqt[qt]==26.11"
+      - run: python -u qt-check.py yap-offline-dictation.ankiaddon

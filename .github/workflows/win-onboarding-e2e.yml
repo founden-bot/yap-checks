@@ -1,0 +1,22 @@
+name: win-onboarding-e2e
+on:
+  push:
+    branches: [win-onboarding-e2e]
+env: { YAP_APP_STEPS: 'off' }
+jobs:
+  onboarding-e2e:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: desktop } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node ci/library.cjs
+      - run: npm ci --no-audit --no-fund
+      - run: npx electron-builder --win dir --x64 --config brand-build.win.json --publish never
+      - shell: powershell
+        run: ../onboarding-e2e/onboarding-e2e.ps1 -Exe (Get-ChildItem dist-win -Recurse -Filter Yap.exe | Select-Object -First 1 -ExpandProperty FullName)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: win-onboarding-e2e, path: onboarding-e2e/results, retention-days: 3 }

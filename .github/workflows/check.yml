@@ -1,0 +1,23 @@
+name: QOwnNotes Windows PS5.1 & QML Check
+on: [push]
+jobs:
+  windows-ps51:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Windows PowerShell 5.1 create + replace + ACL test
+        run: node run-win-test.cjs
+  qmlformat-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run qmlformat and print formatted files
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qt6-declarative-dev-tools
+          /usr/lib/qt6/bin/qmlformat -i yap-offline-dictation.qml tests/tst_yap_words_helper.qml
+          echo "=== FORMATTED_MAIN_START ==="
+          cat yap-offline-dictation.qml
+          echo "=== FORMATTED_MAIN_END ==="
+          echo "=== FORMATTED_TEST_START ==="
+          cat tests/tst_yap_words_helper.qml
+          echo "=== FORMATTED_TEST_END ==="

@@ -1,0 +1,14 @@
+name: QOwnNotes Windows PowerShell 5.1 Check
+on:
+  push:
+    branches: [qown-win-check]
+jobs:
+  windows-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Windows PowerShell 5.1 ACL, Unicode, and failure-path tests
+        run: node run-windows-tests.mjs

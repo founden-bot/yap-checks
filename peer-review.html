@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-em4dgwf8HWPU4JURmfjsvhYU5Bg6rLBD8gj9LPkmDKo='; style-src 'sha256-lwEoiAgcIhlZ+rzaObdB6LyjPOVsdORIa55xd8kxp1Q='; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNiIgZmlsbD0iIzRDODJFOCIgZmlsbC1vcGFjaXR5PSIwLjEiLz48cGF0aCBkPSJNMjIgNDJMMjggMzZIMzRWNThMMjggNjRIMjJWNDJaTTQyIDI3TDQ4IDIxSDU4VjczTDUyIDc5SDQyVjI3Wk02NiAzNkw3MiAzMEg3OFY2NEw3MiA3MEg2NlYzNloiIGZpbGw9IiM0QzgyRTgiLz48L3N2Zz4K">
+<title>Peer review worksheet | Yap</title>
+<style>
+  :root { color-scheme:light; --accent:#4C82E8; --border:#d7d7d7; color:#1e1e1e; background:white;
+    font:16px/1.58 system-ui,sans-serif; overflow-wrap:anywhere; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; }
+  main { max-width:48rem; margin:auto; padding:clamp(1rem,4vw,2rem); }
+  header,header span,.status,.actions,[role="group"] { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+  header,.status { justify-content:space-between; }
+  header span:first-child { font-size:1.2rem; font-weight:650; }
+  #network,.status,footer,details,#result { font-size:.91rem; color:#555; }
+  h1,h2,label { font:600 1.65rem/1.2 Georgia,serif; letter-spacing:-.025em; color:#171717; }
+  h1 { font-size:clamp(2.2rem,7vw,3rem); margin:1.25rem 0 .4rem; }
+  h2 { margin:0 0 .5rem; }
+  p { color:#535353; margin:.4rem 0; }
+  strong,a,summary { color:#252525; }
+  a,summary,.small { text-decoration:underline; text-underline-offset:.2em; }
+  details { margin:.5rem 0 1.1rem; }
+  summary { cursor:pointer; padding:.55rem 0; }
+  ol { padding-left:1.25rem; }
+  li { margin-bottom:.55rem; }
+  [role="group"] { border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1.3rem; }
+  button { font:550 .94rem/1.3 system-ui,sans-serif; padding:.65rem 1rem; min-height:44px;
+    cursor:pointer; background:white; color:#202020; border:1px solid var(--border); border-radius:2rem; }
+  button[aria-pressed=true] { border-color:currentColor; background:#f3f3f3; }
+  button:hover:not(:disabled) { box-shadow:inset 0 0 0 1px currentColor; }
+  .primary { background:var(--accent); color:#101010; border-color:transparent; }
+  button:disabled { background:#eee; border-color:#eee; color:#666; cursor:default; }
+  .small { font-size:.87rem; padding:.4rem; border:none; }
+  textarea,pre { width:100%; margin:.7rem 0 0; padding:1rem; color:#151515; background:white;
+    font:1.15rem/1.6 Georgia,serif; border:1px solid var(--border); border-radius:1rem; }
+  textarea { display:block; min-height:12rem; resize:vertical; }
+  textarea::placeholder { color:#666; }
+  :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+  pre { margin:1rem 0; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .status { margin:.55rem 0 1rem; font-size:.85rem; }
+  #output,#confirm { margin-top:1.4rem; border-radius:1rem; background:#f6f6f6; padding:1rem; }
+  #result { margin-top:1rem; }
+  footer { margin-top:2rem; border-top:1px solid var(--border); padding-top:1rem; }
+  @media print { body { display:none; } html::before { content:"Save the intended recipient’s file and print that copy separately."; } }
+</style>
+</head>
+<body>
+<main>
+  <header><span><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyNiIgZmlsbD0iIzRDODJFOCIgZmlsbC1vcGFjaXR5PSIwLjEiLz48cGF0aCBkPSJNMjIgNDJMMjggMzZIMzRWNThMMjggNjRIMjJWNDJaTTQyIDI3TDQ4IDIxSDU4VjczTDUyIDc5SDQyVjI3Wk02NiAzNkw3MiAzMEg3OFY2NEw3MiA3MEg2NlYzNloiIGZpbGw9IiM0QzgyRTgiLz48L3N2Zz4K" width="28" height="28" alt="">Yap</span><span id="network" role="status"></span></header>
+  <h1>Peer review</h1>
+  <p>Write for one recipient at a time. Save each draft as plain text in a folder that doesn’t sync. <strong>No autosave.</strong></p>
+  <details>
+    <summary>Check offline dictation and privacy</summary>
+    <ol>
+      <li>Use invented details first. Follow the journal’s rules. Leave the manuscript out of this worksheet. Disable cloud writing tools, extensions and sync.</li>
+      <li>Set up Yap and download its speech model online. Disconnect Wi-Fi and Ethernet. The browser’s connection indicator is only a hint.</li>
+      <li>Click in the draft. Hold Fn on an Apple Silicon Mac or Ctrl + Win on Windows, speak and release. Wait for the text before moving the cursor. The desktop app uses your microphone. This sheet only receives text.</li>
+      <li>Dictate a different phrase for each recipient. Preview, save and check both files. This shows you can write while disconnected. Review Yap History for local copies, including any saved audio, and check where your browser saves files before reconnecting.</li>
+    </ol>
+    <p>The sheet makes no requests as you work. Opening the setup link takes you online. The app checks access and updates and reports setup and usage counts. Speech recognition runs on your device.</p>
+  </details>
+  <noscript>Enable JavaScript locally to switch drafts, preview and save.</noscript>
+  <section id="workspace" hidden>
+    <div role="group" aria-label="Choose a draft">
+      <button id="authors" aria-pressed="true" aria-controls="author-panel">For authors</button>
+      <button id="editor" aria-pressed="false" aria-controls="editor-panel">Editor only</button>
+    </div>
+    <div id="author-panel">
+      <label for="report">Report for the authors</label>
+      <p id="author-help">Summarize the contribution. For each concern, give a location, why it matters and a change the authors could make.</p>
+      <textarea id="report" aria-describedby="author-help" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="The main contribution is…"></textarea>
+      <button class="small" id="outline">Start with report headings</button>
+    </div>
+    <div id="editor-panel" hidden>
+      <label for="note">Confidential note to the editor</label>
+      <p id="editor-help">Use this space only if the journal invites private comments. Feedback the authors need belongs in their report.</p>
+      <textarea id="note" aria-describedby="editor-help" spellcheck="false" autocomplete="off" autocorrect="off" placeholder="For the editor’s attention…"></textarea>
+    </div>
+    <div class="status"><span id="count"></span><span id="state" role="status"></span></div>
+    <div class="actions">
+      <button id="preview" class="primary" disabled>Preview file</button>
+      <button id="clear" disabled>Clear this draft</button>
+    </div>
+    <div id="confirm" hidden>
+      <p id="question"></p>
+      <button id="keep">Keep writing</button> <button id="discard">Discard draft</button>
+    </div>
+    <section id="output" hidden aria-labelledby="filename">
+      <h2 tabindex="-1" id="filename"></h2>
+      <p>Only the text below goes in this file. Check for identifying details and comments meant for someone else.</p>
+      <pre id="contents"></pre>
+      <div class="actions">
+        <button id="save" class="primary">Save text file</button>
+        <button id="check">Check saved file</button>
+        <input id="file" type="file" accept=".txt,text/plain" hidden aria-label="Select the saved text file">
+      </div>
+      <p id="result" role="status">Choose the file you saved to compare it with this draft on your device.</p>
+    </section>
+  </section>
+  <footer>
+    <p>Type for free or use the desktop app to dictate. The link opens a separate tab and carries no draft text.</p>
+    <a href="https://yapapp.cc/researchers?utm_source=zotero&amp;utm_medium=worksheet&amp;utm_campaign=peer-review#peer-review" target="_blank" rel="noopener noreferrer">Yap desktop setup and one-month pass</a>
+  </footer>
+</main>
+<script>(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const drafts = [
+    { key: "authors", panel: "author-panel", field: el("report"), file: "author-report.txt", title: "author report" },
+    { key: "editor", panel: "editor-panel", field: el("note"), file: "editor-only.txt", title: "editor note" },
+  ];
+  let active = drafts[0];
+  let revision = 0;
+  const empty = draft => draft.field.value.trim().length === 0;
+  const changed = draft => draft.field.value !== draft.checked && !empty(draft);
+  const connection = () => {
+    el("network").textContent = navigator.onLine ? "Browser reports online" : "Browser reports offline";
+  };
+  function refresh() {
+    revision++;
+    el("confirm").hidden = el("output").hidden = true;
+    el("contents").textContent = el("result").textContent = el("filename").textContent = "";
+    el("file").value = "";
+    const text = active.field.value;
+    const words = (text.match(/\S+/gu) || []).length;
+    el("count").textContent = words + (words === 1 ? " word" : " words");
+    el("state").textContent = empty(active) ? "Blank draft" : changed(active) ? "Save and check this version" : "File checked";
+    el("outline").hidden = text.length > 0;
+    el("clear").disabled = !text.length;
+    el("preview").disabled = empty(active);
+    el("preview").textContent = "Preview " + active.title;
+  }
+  function select(draft) {
+    active = draft;
+    for (const item of drafts) {
+      el(item.key).setAttribute("aria-pressed", String(item === active));
+      el(item.panel).hidden = item !== active;
+    }
+    refresh();
+  }
+  for (const draft of drafts) {
+    draft.checked = "";
+    draft.field.value = "";
+    draft.field.addEventListener("input", refresh);
+    el(draft.key).onclick = () => { select(draft); draft.field.focus(); };
+  }
+  el("outline").onclick = () => {
+    if (active !== drafts[0] || active.field.value) return;
+    const intro = "Summary\n\n";
+    active.field.value = intro + "\n\nMajor comments\n\n\n\nMinor comments\n\n";
+    active.field.focus();
+    active.field.setSelectionRange(intro.length, intro.length);
+    refresh();
+  };
+  el("clear").onclick = () => {
+    refresh();
+    el("question").textContent = "Discard this " + active.title + "? Saved files and desktop History will stay.";
+    el("confirm").hidden = false;
+    el("keep").focus();
+  };
+  el("keep").onclick = () => { refresh(); active.field.focus(); };
+  el("discard").onclick = () => {
+    if (el("confirm").hidden) return;
+    active.field.value = active.checked = "";
+    refresh();
+    active.field.focus();
+  };
+  el("preview").onclick = () => {
+    refresh();
+    if (empty(active)) return;
+    el("filename").textContent = active.file;
+    el("contents").textContent = active.field.value;
+    el("output").hidden = false;
+    el("result").textContent = "Choose the file you saved to compare it with this draft on your device.";
+    el("filename").focus();
+  };
+  function current() {
+    return !el("output").hidden && !empty(active) && el("filename").textContent === active.file &&
+      el("contents").textContent === active.field.value;
+  }
+  el("save").onclick = () => {
+    if (!current()) return refresh();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([active.field.value], {type:"text/plain;charset=utf-8"}));
+    link.download = active.file;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    el("result").textContent = "Check your downloads for " + active.file + ". Select Check saved file to verify its contents.";
+  };
+  el("check").onclick = () => {
+    if (!current()) return refresh();
+    el("file").value = "";
+    el("file").click();
+  };
+  el("file").onchange = async () => {
+    const file = el("file").files[0];
+    if (!file || !current()) return;
+    const version = ++revision;
+    const draft = active;
+    const expected = new TextEncoder().encode(draft.field.value);
+    el("result").textContent = "Checking on your device…";
+    try {
+      const actual = file.size === expected.length ? new Uint8Array(await file.arrayBuffer()) : null;
+      if (revision !== version || !current()) return;
+      if (actual && expected.every((byte, i) => byte === actual[i])) {
+        draft.checked = draft.field.value;
+        el("state").textContent = "File checked";
+        el("result").textContent = "Exact match for this " + draft.title + ". Check the recipient and wording before sharing.";
+      } else {
+        el("result").textContent = "This file differs from the " + draft.title + ". Check which file you chose, or save the current draft again.";
+      }
+    } catch {
+      if (revision === version) el("result").textContent = "Couldn’t read this file. Select a local text file and try again.";
+    }
+  };
+  window.addEventListener("beforeunload", event => {
+    if (drafts.some(changed)) { event.preventDefault(); event.returnValue = true; }
+  });
+  window.addEventListener("online", connection);
+  window.addEventListener("offline", connection);
+  connection();
+  select(active);
+  el("workspace").hidden = false;
+})();</script>
+</body>
+</html>

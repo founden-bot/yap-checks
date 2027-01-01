@@ -1,0 +1,15 @@
+name: Offline peer review
+on: push
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Dictate into the saved worksheet with outgoing connections blocked
+        shell: powershell
+        run: ./peer-review.ps1
